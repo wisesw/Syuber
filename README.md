@@ -35,7 +35,7 @@
 ## 카카오톡 미리보기
 - `index.html` 머리 부분에 미리보기 정보(og 태그)가 들어 있어요. 카톡에 링크를 붙이면 제목·설명·대표 이미지가 카드로 떠요.
 - `og.png`(대표 이미지, 1200×630)는 `index.html`과 같은 폴더에 꼭 함께 올려 주세요.
-- 주소가 `syuber.vercel.app`이 아니면 `index.html`의 `og:url`, `og:image`에 있는 주소를 실제 주소로 바꿔 주세요.
+- 주소가 `syuber-green.vercel.app`이 아니면 `index.html`의 `og:url`, `og:image`에 있는 주소를 실제 주소로 바꿔 주세요.
 - 대표 이미지를 바꿀 때는 파일 이름은 그대로 두고 `og.png?v=2`의 숫자만 올리면 카톡이 새 이미지를 가져가요.
 
 ## 폰트
