@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syuber · 삼육대 카풀 (무료 버전)</title>
+<meta name="description" content="같은 학교 구성원끼리 학교와 지하철역 사이를 함께 타는 삼육대 캠퍼스 카풀. 요금도 보상도 없이 서로 태워 주는 무료 카풀이에요.">
+<!-- 카카오톡·SNS 링크 미리보기 (주소가 바뀌면 og:url, og:image의 주소 부분을 함께 바꿔 주세요) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Syuber">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://syuber-green.vercel.app/free/">
+<meta property="og:title" content="삼육대 카풀 Syuber · 무료 버전">
+<meta property="og:description" content="같은 학교 구성원끼리 학교 ↔ 지하철역 함께 타요. 요금도 보상도 없이 서로 태워 주는 무료 카풀이에요.">
+<meta property="og:image" content="https://syuber-green.vercel.app/free/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="삼육대 카풀 Syuber 앱 화면">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14306F">
+<meta name="claude:search" content="삼육대 카풀(Syuber) 앱 시연 페이지. 학교 메일 인증, 카풀 찾기와 참여 신청, 무료 탑승 신청과 수락, 운전면허·보험 사진 인증, 탑승 코드 확인, 목적지 도착 시 운행 완료와 운전자 평가까지 휴대폰 화면처럼 직접 눌러 보는 웹앱 프로토타입. 탑승자·운전자·관리자 계정을 바꿔 가며 캠퍼스 카풀 매칭 흐름을 체험한다.">
+<!-- 폰트: npm CDN(미리보기에서도 허용) → 없으면 아래 눈누 CDN 백업 → 그래도 없으면 Pretendard -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanumsquareneo@0.0.5/nanumsquareneo.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Myeongjo:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/gmarket-sans-bold@0.1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/gmarket-sans-medium@0.1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/s-core-dream-5-medium@0.1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/s-core-dream-6-bold@0.1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/chosunilbo-myungjo@0.1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/tmon-monsori@0.1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/sd-swagger@0.1.0">
+<style>
+@font-face{font-family:'GmarketSansBold-gh';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');font-display:swap}
+@font-face{font-family:'GmarketSansMedium-gh';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');font-display:swap}
+@font-face{font-family:'S-CoreDream-5Medium-gh';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-5Medium.woff') format('woff');font-display:swap}
+@font-face{font-family:'S-CoreDream-6Bold-gh';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-6Bold.woff') format('woff');font-display:swap}
+@font-face{font-family:'Chosunilbo_myungjo-gh';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/Chosunilbo_myungjo.woff') format('woff');font-display:swap}
+@font-face{font-family:'TmonMonsori-gh';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/TmonMonsori.woff') format('woff');font-display:swap}
+@font-face{font-family:'SDSwagger-gh';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.0/SDSwagger.woff') format('woff');font-display:swap}
+:root{
+  --blue:#2E62CB;--blue-d:#1E4699;--blue-50:#EAF1FD;--navy:#172033;--ink:#111827;--ink2:#374151;--gray:#6B7280;--muted:#9AA3AF;
+  --line:#E7EBF2;--bg:#F4F6FA;--vol:#E8590C;--vol-50:#FFF1E6;--red:#D14343;--green:#0F7A57;
+  --f-body:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --f-title:GmarketSansBold,'GmarketSansBold-gh',var(--f-body);
+  --f-title-m:GmarketSansMedium,'GmarketSansMedium-gh',var(--f-body);
+  --f-head:NanumSquareNeo,var(--f-body);
+  --f-ui:'S-CoreDream-5Medium','S-CoreDream-5Medium-gh',var(--f-body);
+  --f-ui-b:'S-CoreDream-6Bold','S-CoreDream-6Bold-gh',var(--f-body);
+  --f-num:'Black Han Sans',var(--f-title);
+  --f-serif:Chosunilbo_myungjo,'Chosunilbo_myungjo-gh','Nanum Myeongjo',serif;
+  --f-kick:SDSwagger,'SDSwagger-gh',var(--f-title);
+  --f-logo:TmonMonsori,'TmonMonsori-gh',var(--f-title);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{font-synthesis:none}
+body{font:15px/1.5 var(--f-body);color:var(--ink);background:#0D1630;-webkit-font-smoothing:antialiased;letter-spacing:-.2px;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;letter-spacing:inherit}
+button:disabled{cursor:default}
+input,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid #8FB0F2;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{min-height:100dvh;display:grid;grid-template-columns:340px minmax(0,1fr);background:radial-gradient(900px 640px at 72% 18%,#27488F 0%,#16295A 46%,#0D1630 100%)}
+.panel{color:#E6ECF8;padding:30px 26px 26px;display:flex;flex-direction:column;gap:22px;height:100dvh;overflow-y:auto;position:sticky;top:0;scrollbar-width:thin}
+.p-head .kick{font-family:var(--f-kick);font-size:13px;color:#8FB0F2;letter-spacing:.6px}
+.p-head .logo{font-family:var(--f-logo);font-weight:900;font-size:40px;line-height:1.05;margin:6px 0 10px;color:#fff;letter-spacing:-1px}
+.p-head p{font-family:var(--f-serif);font-size:15px;color:#C9D5EE;line-height:1.6}
+.p-sec h2{font-family:var(--f-head);font-weight:800;font-size:13px;color:#9FB4DC;margin-bottom:10px;letter-spacing:0}
+.accts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acct{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);transition:background .15s}
+.acct:hover{background:rgba(255,255,255,.11)}
+.acct.on{background:#fff;color:var(--ink);border-color:#fff}
+.acct b{display:block;font-family:var(--f-ui-b);font-weight:700;font-size:13.5px;line-height:1.25}
+.acct small{display:block;font-size:11.5px;color:#9FB4DC;line-height:1.3}
+.acct.on small{color:var(--gray)}
+.p-link{margin-top:8px;font-family:var(--f-ui);font-size:12.5px;color:#9FB4DC;text-decoration:underline;text-underline-offset:3px}
+.p-more summary{font-family:var(--f-ui-b);font-weight:700;font-size:13.5px;cursor:pointer;color:#fff;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);list-style:none;display:flex;justify-content:space-between}
+.p-more summary::after{content:'+';color:#8FB0F2}
+.p-more[open] summary::after{content:'–'}
+.p-more[open] summary{margin-bottom:18px}
+.p-more>.p-sec{margin-bottom:20px}
+.guide{list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:g}
+.guide li{counter-increment:g}
+.guide button{display:flex;gap:10px;width:100%;padding:9px 10px;border-radius:12px;text-align:left;transition:background .15s}
+.guide button:hover{background:rgba(255,255,255,.07)}
+.guide button::before{content:counter(g);flex:none;width:22px;height:22px;border-radius:11px;background:#2E62CB;color:#fff;font-family:var(--f-num);font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.guide b{display:block;font-family:var(--f-ui-b);font-weight:700;font-size:13px;color:#fff}
+.guide small{display:block;font-size:12px;color:#A9B9DA;line-height:1.45}
+.fares{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.fares div{background:rgba(255,255,255,.06);border-radius:10px;padding:7px 8px;text-align:center}
+.fares span{display:block;font-family:var(--f-ui);font-size:11.5px;color:#A9B9DA}
+.fares b{font-family:var(--f-num);font-weight:400;font-size:16px;color:#fff}
+.p-rules{list-style:none;font-size:12.5px;color:#C9D5EE;display:flex;flex-direction:column;gap:5px;line-height:1.5}
+.p-rules li::before{content:'·';margin-right:6px;color:#8FB0F2}
+.p-reset{display:flex;align-items:center;gap:6px;font-family:var(--f-ui-b);font-weight:700;font-size:13px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);color:#fff}
+.p-note{font-size:11.5px;color:#8FA3C8;margin-top:8px;line-height:1.5}
+.center{display:flex;align-items:center;justify-content:center;padding:24px;min-height:100dvh}
+.device{width:384px;height:min(800px,calc(100dvh - 48px));min-height:620px;border-radius:56px;background:#0A1121;padding:10px;box-shadow:0 34px 70px -24px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.07);flex:none}
+.adminwrap{width:min(1180px,100%);align-self:stretch}
+@media (max-width:1100px){
+  .stage{grid-template-columns:1fr}
+  .panel{position:static;height:auto;padding:16px 18px 6px;gap:12px}
+  .p-head .logo{font-size:28px;margin:2px 0 4px}
+  .p-head p{display:none}
+  .accts{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .center{min-height:auto;padding:14px 14px 24px}
+}
+@media (max-width:560px){
+  .panel{padding:12px 12px 4px}
+  .p-head{display:flex;align-items:baseline;gap:8px}
+  .p-head .logo{font-size:22px}
+  .p-sec h2{display:none}
+  .accts{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .acct{flex-direction:column;gap:3px;padding:7px 4px;text-align:center}
+  .acct small{display:none}
+  .acct b{font-size:12.5px}
+  .p-link{margin-top:6px}
+  .p-more summary{padding:8px 12px}
+  .center{padding:8px 0 0}
+  .device{width:100%;height:calc(100dvh - 8px);min-height:560px;border-radius:0;padding:0;box-shadow:none}
+  .device .screen{border-radius:0}
+  .device .status,.device .island{display:none}
+}
+</style>
+<div class="stage">
+  <aside class="panel" id="panel" aria-label="시연 도구"></aside>
+  <main class="center">
+    <div class="device" id="device"><div class="screen" id="app"></div></div>
+    <div class="adminwrap" id="admin" hidden></div>
+  </main>
+</div>
+
+<style>
+/* ---------- phone app ---------- */
+.screen{position:relative;width:100%;height:100%;border-radius:46px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.island{position:absolute;top:11px;left:50%;margin-left:-48px;width:96px;height:28px;border-radius:14px;background:#0A1121;z-index:40}
+.status{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 28px 0 34px;font-size:14.5px;font-weight:700}
+.sti{display:flex;gap:6px;align-items:center}
+.bg-brand{background:linear-gradient(170deg,#3A70DA 0%,#2E62CB 38%,#1C3F8C 100%);color:#fff}
+.bg-brand .status svg *{fill:#fff;stroke:#fff}
+.hdr{height:54px;flex:none;display:flex;align-items:center;gap:4px;padding:0 16px 0 10px}
+.hdr .bk{display:flex;padding:6px;border-radius:10px;color:var(--ink)}
+.hdr .hsp{width:8px}
+.hdr .ht{font-family:var(--f-title);font-weight:700;font-size:18px;letter-spacing:-.4px}
+.hdr .hr{margin-left:auto;display:flex;align-items:center;gap:8px}
+.hdr.home{padding-left:18px;gap:8px}
+.appic{width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.logo-s{font-family:var(--f-logo);font-weight:900;font-size:19px;letter-spacing:-.5px;color:var(--navy)}
+.bell{position:relative;display:flex;padding:6px;color:var(--ink)}
+.bell i{position:absolute;right:6px;top:5px;width:8px;height:8px;border-radius:4px;background:#E5484D;border:1.5px solid var(--bg)}
+.scr{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 18px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none;position:relative}
+.scr::-webkit-scrollbar{display:none}
+.foot{flex:none;padding:12px 18px 20px;background:#fff;border-top:1px solid #EDF0F5;display:flex;flex-direction:column;gap:8px}
+.foot.row{flex-direction:row}.foot.row .btn{flex:1}
+.foot.clear{background:transparent;border:0}
+.btn{height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--f-ui-b);font-weight:700;font-size:16px;letter-spacing:-.3px;transition:transform .08s,filter .15s;flex:none}
+.btn:active:not(:disabled){transform:scale(.985)}
+.btn.sm{height:42px;font-size:14px;border-radius:12px;padding:0 14px}
+.btn.xs{height:34px;font-size:13px;border-radius:10px;padding:0 12px}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn.out{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.btn.dan{background:#fff;color:var(--red);border:1.5px solid #EBA9A9}
+.btn.danger{background:var(--red);color:#fff}
+.btn.dis,.btn:disabled{background:#E9EDF3;color:#A0A8B4;border:0}
+.btn.wht{background:#fff;color:var(--blue-d)}
+.btn.ghost{color:#DCE6FB;height:44px;font-family:var(--f-ui);font-size:14.5px}
+.btn.txt{height:40px;color:var(--gray);font-size:14px}
+.btn.vol{background:var(--vol);color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row2{display:flex;gap:8px}.row2>.btn{flex:1}
+.grow{flex:1;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,.04);display:block;width:100%;text-align:left}
+.card.row{display:flex}
+button.card{transition:border-color .15s,box-shadow .15s}
+button.card:hover{border-color:#C9D6EE;box-shadow:0 4px 12px -6px rgba(30,70,153,.18)}
+.lead{font-family:var(--f-title);font-weight:700;font-size:22px;line-height:1.38;letter-spacing:-.6px}
+.lead.c,.c{text-align:center}
+.hello{font-family:var(--f-title);font-weight:700;font-size:23px;line-height:1.36;letter-spacing:-.7px;margin:4px 0 2px}
+.sec{font-family:var(--f-head);font-weight:800;font-size:14px;color:var(--ink2);margin:6px 0 -2px;letter-spacing:-.2px}
+.sec.row{margin-bottom:-4px}
+.sec0{font-family:var(--f-head);font-weight:800;font-size:13px;color:var(--ink2);margin-bottom:8px}
+.sub{font-size:13px;color:var(--gray);line-height:1.55}
+.tiny{font-size:12px;color:#8A93A1;line-height:1.5}
+.errt{font-size:12.5px;color:var(--red);margin-top:-6px}
+.link{color:var(--blue);font-family:var(--f-ui-b);font-weight:700;font-size:13px;white-space:nowrap}
+.num{font-family:var(--f-num);font-weight:400;letter-spacing:0}
+.serif{font-family:var(--f-serif)}
+.quote{text-align:center;color:#8A93A1;font-size:14px;margin:10px 0 4px}
+.badge{display:inline-flex;align-items:center;gap:3px;height:23px;padding:0 8px;border-radius:7px;font-family:var(--f-ui-b);font-weight:700;font-size:11.5px;white-space:nowrap;letter-spacing:-.2px;flex:none}
+.b-green{background:#E2F5EC;color:#0F7A57}.b-amber{background:#FEF1D3;color:#946100}.b-red{background:#FDE7E7;color:#C53434}
+.b-blue{background:var(--blue-50);color:var(--blue)}.b-gray{background:#EEF1F5;color:#5B6577}.b-navy{background:#E6E9F2;color:#24345E}
+.b-vol{background:var(--vol-50);color:#C2410C}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{height:38px;padding:0 12px;border-radius:19px;border:1px solid #D9E0EA;background:#fff;display:inline-flex;align-items:center;gap:5px;font-family:var(--f-ui);font-size:13.5px;white-space:nowrap;transition:background .15s,border-color .15s}
+.chip b{font-family:var(--f-ui-b);font-weight:700}
+.chip .fare{color:var(--gray);font-size:12px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.on .fare{color:#D7E3FB}
+.chip.sm{height:32px;font-size:12.5px;padding:0 11px}
+.chips.sm{gap:6px}
+.seg{display:flex;background:#E9EDF3;border-radius:13px;padding:4px;flex:none}
+.seg button{flex:1;height:38px;border-radius:10px;font-family:var(--f-ui);font-size:14px;color:var(--gray);text-align:center}
+.seg button.on{background:#fff;color:var(--ink);font-family:var(--f-ui-b);font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.1)}
+.fld{display:flex;flex-direction:column;gap:6px}
+.lbl{font-family:var(--f-head);font-weight:800;font-size:13px;color:var(--ink2)}
+.inp{height:50px;background:#fff;border:1px solid #D7DEE8;border-radius:13px;padding:0 14px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
+.inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,98,203,.14)}
+.inp[readonly]{background:#F1F4F8;color:var(--ink2)}
+.inp.code{font-family:var(--f-num);font-size:22px;letter-spacing:6px}
+textarea.inp{height:96px;padding:12px 14px;resize:none;line-height:1.5}
+.info{display:flex;gap:8px;align-items:flex-start;background:#EDF1F7;border-radius:13px;padding:11px 13px;font-size:12.8px;color:#4B5563;line-height:1.55}
+.info svg{flex:none;margin-top:2px}
+.info.blue{background:#EAF1FD;color:#2B4E97}.info.red{background:#FDEDED;color:#B93838}.info.vol{background:var(--vol-50);color:#9A3412}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #F0F2F6;font-size:14px}
+.kv:last-child{border-bottom:0;padding-bottom:2px}.kv:first-child{padding-top:2px}
+.kv .k{color:var(--gray);flex:none}.kv .v{font-weight:700;text-align:right}
+.empty{text-align:center;padding:30px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty .et{font-family:var(--f-serif);font-size:17px;color:var(--ink2)}
+.empty .es{font-size:13px;color:var(--gray)}
+.av{width:44px;height:44px;border-radius:22px;background:#E8EEFA;color:var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--f-ui-b);font-weight:700;font-size:16px;flex:none}
+.av.sm{width:38px;height:38px;font-size:14px;border-radius:19px}
+.av.xs{width:24px;height:24px;font-size:11px;border-radius:12px}
+.av.lg{width:64px;height:64px;font-size:24px;border-radius:32px}
+.av.av-st{background:#E6E9F2;color:#24345E}
+/* landing */
+.land{display:flex;flex-direction:column;gap:14px;padding-top:18px}
+.land-top{display:flex;align-items:center;gap:8px}
+.land .kick{font-family:var(--f-kick);font-size:14px;letter-spacing:.6px;padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.16)}
+.land-sub{font-family:var(--f-ui);font-size:12px;color:#CFDDFB}
+.land .logo{font-family:var(--f-logo);font-weight:900;font-size:58px;line-height:1.02;letter-spacing:-2px;margin-top:6px}
+.land-tag{font-size:18px;line-height:1.55;color:#E3ECFF}
+.routeart{width:100%;height:auto;margin:4px 0}
+.land-feat{list-style:none;display:flex;flex-direction:column;gap:8px}
+.land-feat li{display:flex;gap:10px;align-items:center;font-size:13.5px;color:#E3ECFF;background:rgba(255,255,255,.1);border-radius:12px;padding:9px 12px}
+.land-feat b{font-family:var(--f-ui-b);font-weight:700;color:#fff;margin-right:4px}
+/* home */
+.pcard{display:flex;align-items:center;gap:10px;width:100%;border-radius:20px;padding:16px 18px;background:linear-gradient(135deg,#2E62CB,#1E4699);color:#fff;text-align:left;box-shadow:0 10px 22px -12px rgba(30,70,153,.7)}
+.pcard>span{flex:1;display:flex;flex-direction:column}
+.pl{font-family:var(--f-ui);font-size:12.5px;opacity:.85}
+.pv{font-size:34px;line-height:1.15;margin:2px 0}
+.pv small{font-size:20px;margin-left:2px}
+.pn{font-size:12px;opacity:.8}
+.pcard.static{cursor:default}
+.vcard{display:flex;flex-direction:column;border-radius:20px;padding:16px 18px;background:linear-gradient(135deg,#F2721C,#D9480F);color:#fff;box-shadow:0 10px 22px -12px rgba(217,72,15,.7)}
+.trip{display:flex;flex-direction:column;gap:6px}
+.trip.off{opacity:.55}
+.t-time{font-size:22px;line-height:1.1;margin-right:auto}
+.trip .tiny{margin-right:4px}
+.t-route{font-family:var(--f-head);font-weight:700;font-size:14.5px;color:var(--ink)}
+.t-drv{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.star{color:#C98A00;font-weight:700;font-size:12.5px}
+.fare-v{font-size:19px;color:var(--navy)}
+.pr{display:inline-flex;align-items:center;gap:6px;flex:none}
+.fare-v small{font-size:13px;margin-left:1px}
+.cnt{font-family:var(--f-ui-b);font-weight:700;font-size:13px;color:var(--ink2)}
+.bk-card{display:flex;flex-direction:column;gap:6px}
+.bk-code{display:flex;align-items:center;justify-content:space-between;background:var(--blue-50);border-radius:12px;padding:8px 12px;font-size:12.5px;color:#2B4E97}
+.bk-code b{font-size:22px;letter-spacing:4px;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:2px}
+.sv{font-size:21px;line-height:1.15;color:var(--navy)}.sv small{font-size:13px}
+.sv.vol{color:var(--vol);font-size:18px}
+.sl{font-family:var(--f-ui);font-size:11.5px;color:var(--gray)}
+.alert{display:flex;align-items:center;gap:10px;width:100%;background:#FFF7E0;border:1px solid #F5DE9E;color:#7A5300;border-radius:15px;padding:12px 14px;font-size:13.5px}
+.alert span{flex:1}
+.cta{display:flex;align-items:center;gap:12px;border-color:#BFD2F5;background:#F5F8FE;color:var(--blue)}
+.cta span{flex:1;display:flex;flex-direction:column;color:var(--ink)}
+.cta small{font-size:12px;color:var(--gray)}
+/* trip detail */
+.banner{display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.45}
+.banner b{display:block;font-family:var(--f-ui-b);font-weight:700;font-size:14px}
+.banner.point{background:var(--blue-50);color:#244A93}
+.banner.vol{background:var(--vol-50);color:#9A3412}
+.banner .bi{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:#fff}
+.drv{display:flex;align-items:center;gap:12px}
+.nm{font-family:var(--f-head);font-weight:800;font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.veh{text-align:right;font-size:12.5px;display:flex;flex-direction:column;gap:2px;flex:none}
+.veh>span:first-child{font-weight:700}
+.lock{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#8A93A1;font-weight:600;justify-content:flex-end}
+.tl{position:relative;margin-top:10px}
+.tl .it{display:flex;gap:12px;position:relative;padding-bottom:14px}
+.tl .it:last-child{padding-bottom:0}
+.tl .dot{width:16px;height:16px;border-radius:8px;border:2px solid #C5CCD8;background:#fff;flex:none;margin-top:3px;z-index:2}
+.tl .dot.on{background:var(--blue);border-color:var(--blue)}
+.tl .dot.ring{border:4px solid var(--blue)}
+.tl .dot.off{border-color:#D5DAE3;background:#F1F3F7}
+.tl .it:not(:last-child)::after{content:'';position:absolute;left:7px;top:19px;bottom:-1px;width:2px;background:#DCE1EA}
+.tl .it>div{flex:1;min-width:0}
+.tl .nm{font-size:14.5px}
+.tl .ds{font-size:12px;color:#8A93A1;margin-top:1px}
+.tl .gray .nm{color:#A3ABB8}
+.tl .tf{margin-left:auto;font-family:var(--f-num);font-size:15px;color:var(--navy)}
+.memo{display:flex;gap:8px;font-size:13.5px;color:var(--ink2);background:#FBFCFE}
+.rules{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
+.rules li{display:flex;gap:6px}.rules li::before{content:'';width:5px;height:5px;border-radius:3px;background:var(--blue);margin-top:8px;flex:none}
+.mini{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2)}
+.mini .t-time{margin:0;flex:none;white-space:nowrap}
+.agree{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13.5px;color:var(--ink2);padding:12px 14px;border-radius:14px;border:1.5px solid #D7DEE8;background:#fff}
+.agree svg{flex:none;color:#C0C7D2}
+.agree.on{border-color:var(--blue);background:#F5F8FE}
+.agree.on svg{color:var(--blue)}
+/* booking */
+.stepper{display:flex;align-items:flex-start;padding:6px 0 2px}
+.stp{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;font-family:var(--f-ui);font-size:11.5px;color:var(--muted);text-align:center}
+.stp i{width:26px;height:26px;border-radius:13px;border:2px solid #CDD4DF;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--f-num);font-size:12px;z-index:2;color:var(--muted)}
+.stp:not(:last-child)::after{content:'';position:absolute;top:12px;left:calc(50% + 13px);right:calc(-50% + 13px);height:2px;background:#DCE1EA}
+.stp.done i{background:var(--blue);border-color:var(--blue);color:#fff}
+.stp.done:not(:last-child)::after{background:var(--blue)}
+.stp.now i{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 4px rgba(46,98,203,.15)}
+.stp.done,.stp.now{color:var(--ink2);font-family:var(--f-ui-b);font-weight:700}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:10px 0 4px}
+.icirc{width:66px;height:66px;border-radius:33px;display:flex;align-items:center;justify-content:center}
+.ic-blue{background:var(--blue-50);color:var(--blue)}.ic-red{background:#FDE7E7;color:var(--red)}.ic-amber{background:#FEF1D3;color:#946100}.ic-green{background:#E2F5EC;color:var(--green)}.ic-vol{background:var(--vol-50);color:var(--vol)}.ic-gray{background:#EEF1F5;color:#5B6577}
+.codebig{display:flex;gap:8px;justify-content:center;margin:4px 0}
+.codebig span{width:54px;height:64px;border-radius:14px;background:#fff;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--f-num);font-size:34px;color:var(--navy)}
+.codecard{background:linear-gradient(180deg,#F5F8FE,#fff);border-color:#C9D8F5;text-align:center}
+.paybox{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 0 8px}
+.pbig{font-size:46px;line-height:1.1;color:var(--navy)}
+.pbig small{font-size:24px}
+/* rating */
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.th{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;border-radius:16px;border:1.5px solid #D7DEE8;background:#fff;font-family:var(--f-ui-b);font-weight:700;font-size:14px;color:var(--gray)}
+.th.on{border-color:var(--blue);color:var(--blue);background:#F5F8FE}
+.th.bad.on{border-color:var(--red);color:var(--red);background:#FFF6F6}
+/* driver */
+.upload{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:2px dashed #BFD0EE;border-radius:18px;padding:22px 14px;background:#F7FAFF;color:var(--blue);cursor:pointer}
+.upload b{font-family:var(--f-ui-b);font-weight:700;font-size:15px;color:var(--ink)}
+button.upload{width:100%}
+.upload.busy{animation:pulse 1s infinite alternate;cursor:default}
+.modesw{display:flex;background:#E9EDF3;border-radius:11px;padding:3px}
+.modesw button{height:30px;padding:0 11px;border-radius:8px;font-family:var(--f-ui);font-size:12.5px;color:var(--gray)}
+.modesw button.on{background:#fff;color:var(--ink);font-family:var(--f-ui-b);font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.1)}
+.upload small{font-size:12px;color:var(--gray)}
+.upload.sm{padding:16px 14px;gap:4px;border-radius:16px}.upload.sm b{font-size:14px}
+.card.doc .row{margin-bottom:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px 14px;border-radius:16px;border:1.5px solid #D7DEE8;background:#fff;text-align:left;color:var(--gray)}
+.opt b{font-family:var(--f-ui-b);font-weight:700;font-size:14.5px;color:var(--ink)}
+.opt small{font-size:12px;line-height:1.4}
+.opt.on{border-color:var(--blue);background:#F5F8FE;color:var(--blue)}
+.opt.on.v{border-color:var(--vol);background:#FFF8F2;color:var(--vol)}
+.scan{display:flex;align-items:center;gap:8px;justify-content:center;font-family:var(--f-ui-b);font-weight:700;font-size:14px;color:var(--blue);padding:12px;border-radius:14px;background:var(--blue-50);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.55}}
+.auto{display:flex;align-items:center;gap:6px}
+.seatwrap{display:flex;gap:16px;align-items:center}
+.car{width:112px;flex:none;border:2px solid #C7D0DD;border-radius:34px 34px 22px 22px;background:#F8FAFC;padding:22px 9px 12px;position:relative}
+.car::before{content:'';position:absolute;left:16px;right:16px;top:9px;height:6px;border-radius:3px;background:#DDE3EC}
+.srow{display:flex;gap:5px;margin-bottom:7px}.srow:last-child{margin-bottom:0}
+.st{flex:1;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--f-ui-b);font-weight:700;font-size:10.5px}
+.st.ok{background:var(--blue-50);border:1.5px solid var(--blue);color:var(--blue)}
+.st.drv{background:#E3E7ED;color:#6B7280}
+.st.no{background:#FDEEEE;border:1.5px dashed #E5484D;color:#E5484D}
+.seatnum{font-size:30px;color:var(--navy);line-height:1}
+.route-pre{display:flex;align-items:center;gap:8px;font-family:var(--f-ui);font-size:13px;color:#2B4E97;background:var(--blue-50);border-radius:12px;padding:9px 12px}
+.stepper2{display:flex;align-items:center;justify-content:space-between}
+.stepper2 button{width:44px;height:44px;border-radius:13px;border:1.5px solid #D7DEE8;display:flex;align-items:center;justify-content:center;background:#fff}
+.stepper2 button:disabled{opacity:.35}
+.stepper2 .num{font-size:26px;color:var(--navy)}
+.seatbar{display:flex;align-items:center;gap:8px;font-family:var(--f-ui);font-size:12px;color:var(--gray);margin-top:8px}
+.seatbar .bar{flex:1;height:7px;border-radius:4px;background:#E9EDF3;overflow:hidden}
+.seatbar .bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.seatbar.vol .bar i{background:var(--vol)}
+.rq{display:flex;flex-direction:column;gap:10px}
+.rq .sec0{margin:4px 0 -2px}
+.prow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #F0F2F6}
+.prow .grow b{font-family:var(--f-head);font-weight:800;font-size:14px}
+.prow small{display:block;font-size:12px;color:var(--gray)}
+.prow .msg{display:block;font-size:12px;color:#2B4E97;margin-top:2px}
+.brow{display:flex;align-items:center;gap:8px;padding:12px}
+.brow .grow b{font-family:var(--f-head);font-weight:800;font-size:14px;display:block}
+.brow small{font-size:11.5px;color:var(--gray)}
+.codein{width:74px;height:40px;border:1.5px solid #CBD3DF;border-radius:11px;text-align:center;font-size:20px;letter-spacing:3px;outline:none;flex:none}
+.codein:focus{border-color:var(--blue)}
+.ns{font-family:var(--f-ui);font-size:12px;color:var(--red);padding:6px 4px;flex:none}
+.brow.ok{background:#F4FBF7;border-color:#BFE6D2}
+/* wallet */
+.list{padding:4px 16px}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #F0F2F6}
+.lrow:last-child{border-bottom:0}
+.lrow b{display:block;font-weight:600;font-size:13.5px;line-height:1.4}
+.lrow small{display:block;font-size:11.5px;color:var(--muted)}
+.amt{font-size:16px;flex:none}.amt.plus{color:var(--blue)}.amt.minus{color:var(--ink2)}
+.xrow{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.xic{width:42px;height:42px;border-radius:13px;background:var(--blue-50);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.xic.vx{background:#FFF3E8;color:var(--vol)}
+.xrow b{display:block;font-family:var(--f-head);font-weight:800;font-size:14px}
+.xrow small{font-size:12px;color:var(--gray)}
+.coupon{display:flex;justify-content:space-between;align-items:center;border-style:dashed;border-color:#BFD0EE}
+.coupon b{display:block;font-size:14px}.coupon small{font-size:11.5px;color:var(--gray)}
+.coupon .code{font-size:18px;letter-spacing:1px;color:var(--blue);white-space:nowrap;flex:none}
+.cert{background:#FBF8F1;border:1px solid #E5DCC8;border-radius:6px;padding:26px 22px;font-family:var(--f-serif);color:#2B2620;box-shadow:0 10px 24px -16px rgba(60,40,10,.4);position:relative}
+.cert h2{text-align:center;font-size:26px;letter-spacing:8px;margin:6px 0 18px;font-weight:800}
+.cert .ck{display:grid;grid-template-columns:76px 1fr;gap:6px 10px;font-size:14px;margin-bottom:14px}
+.cert .ck dt{color:#7A6E5C}
+.cert p{font-size:14.5px;line-height:1.8;text-align:center;margin:14px 0}
+.cert .seal{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:15px;margin-top:10px}
+.cert .seal i{width:46px;height:46px;border-radius:23px;border:2px solid #C2410C;color:#C2410C;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;transform:rotate(-12deg)}
+.cert table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.cert td{border-top:1px solid #E5DCC8;padding:6px 2px}
+.cert td:last-child{text-align:right}
+/* my */
+.prof{display:flex;gap:14px;align-items:center}
+.menu{padding:4px 6px}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;border-bottom:1px solid #F0F2F6;font-size:14.5px;color:var(--ink)}
+.mrow:last-child{border-bottom:0}
+.mrow .mr{font-size:12.5px;color:var(--gray)}
+.mrow svg{color:#7A8494;flex:none}
+.notice{display:flex;gap:10px;align-items:flex-start;text-align:left}
+.notice .nd{width:8px;height:8px;border-radius:4px;background:var(--blue);margin-top:7px;flex:none}
+.notice.read .nd{background:transparent}
+.notice span{flex:1;font-size:13.5px;line-height:1.5}
+.notice small{display:block;font-size:11.5px;color:var(--muted)}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px}
+details.faq summary{padding:13px 0;font-family:var(--f-head);font-weight:800;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+details.faq summary::after{content:'+';color:var(--muted)}
+details.faq[open] summary::after{content:'–'}
+details.faq p{font-size:13px;color:var(--ink2);padding-bottom:13px;line-height:1.6}
+.ftable{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ftable div{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center;padding:9px 4px}
+.ftable span{display:block;font-family:var(--f-ui);font-size:12px;color:var(--gray)}
+.ftable b{font-family:var(--f-num);font-weight:400;font-size:18px;color:var(--navy)}
+/* tabs, sheet, toast */
+.tabs{height:70px;flex:none;background:#fff;border-top:1px solid #EDF0F5;display:flex;padding:8px 4px 14px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--f-ui);font-size:11px;color:#9AA3AF;position:relative}
+.tab.on{color:var(--blue);font-family:var(--f-ui-b);font-weight:700}
+.tab .tb{position:absolute;top:-2px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:#E5484D;color:#fff;font-style:normal;font-family:var(--f-num);font-size:10.5px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.dim{position:absolute;inset:0;background:rgba(15,23,41,.45);z-index:50;animation:fade .2s}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;z-index:55;padding:10px 18px 22px;display:flex;flex-direction:column;gap:12px;animation:up .25s ease-out}
+.grab{width:42px;height:5px;border-radius:3px;background:#D5DAE3;margin:0 auto 2px;flex:none}
+.sh-t{font-family:var(--f-title);font-weight:700;font-size:19px;letter-spacing:-.4px}
+@keyframes up{from{transform:translateY(40%);opacity:.4}}
+@keyframes fade{from{opacity:0}}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:70;background:rgba(17,24,39,.92);color:#fff;font-size:13.5px;padding:11px 16px;border-radius:14px;width:max-content;max-width:86%;text-align:center;line-height:1.45;animation:up .25s;transition:opacity .35s}
+.toast.out{opacity:0}
+body>.toast{position:fixed}
+.dacct{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);text-align:left}
+.dacct:hover{border-color:#BFD0EE;background:#F7FAFF}
+.dacct b{display:block;font-family:var(--f-head);font-weight:800;font-size:15px}
+.dacct small{font-size:12px;color:var(--gray)}
+</style>
+
+<style>
+/* ---------- admin (PC) ---------- */
+.adm{background:#F4F6FA;border-radius:24px;min-height:calc(100dvh - 48px);padding:26px 28px;color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.adm-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.adm-brand{display:flex;align-items:center;gap:10px}
+.adm-brand .logo-s{font-size:24px}
+.adm-h h1{font-family:var(--f-title);font-weight:700;font-size:26px;letter-spacing:-.6px}
+.adm-who{font-family:var(--f-ui);font-size:13px;color:var(--gray)}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media (max-width:1300px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.kpi span{font-family:var(--f-ui);font-size:12.5px;color:var(--gray)}
+.kpi b{font-family:var(--f-num);font-weight:400;font-size:26px;color:var(--navy);line-height:1.1}
+.kpi.hot{border-color:#F5DE9E;background:#FFFBEF}
+.adm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.adm-tabs button{height:40px;padding:0 16px;border-radius:12px;font-family:var(--f-ui);font-size:14px;color:var(--gray);background:#E9EDF3;display:flex;align-items:center;gap:6px}
+.adm-tabs button.on{background:var(--navy);color:#fff;font-family:var(--f-ui-b);font-weight:700}
+.adm-tabs i{font-style:normal;font-family:var(--f-num);font-size:12px;background:#E5484D;color:#fff;border-radius:9px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.adm-body{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 18px 14px;overflow-x:auto}
+.adm-body h3{font-family:var(--f-head);font-weight:800;font-size:15px;margin:14px 0 6px}
+.adm-body p.tiny{margin:4px 0 8px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-family:var(--f-ui);font-weight:500;font-size:12px;color:var(--gray);padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:11px 8px;border-bottom:1px solid #F0F2F6;vertical-align:middle}
+.tbl td b{font-family:var(--f-head);font-weight:800}
+.tbl td small{display:block;font-size:11.5px;color:var(--gray)}
+.tbl .acts{display:flex;gap:6px;justify-content:flex-end}
+.tbl .acts .btn{height:34px;font-size:13px;border-radius:10px;padding:0 12px}
+.tbl tr.done td{color:var(--gray)}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.adm{padding:18px 14px;border-radius:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--gray);font-size:12px}.stack td:empty{display:none}.tbl .acts{justify-content:flex-start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<script>
+{
+// ================================================================ icons & small helpers
+const ICONS = {"Award":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"></path><circle cx=\"12\" cy=\"8\" r=\"6\"></circle></svg>","Bell":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"></path><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"></path></svg>","Briefcase":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"></path><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"></rect></svg>","Calendar":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M8 2v4\"></path><path d=\"M16 2v4\"></path><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"></rect><path d=\"M3 10h18\"></path></svg>","Camera":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"></path><circle cx=\"12\" cy=\"13\" r=\"3\"></circle></svg>","CarFront":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\"></path><path d=\"M7 14h.01\"></path><path d=\"M17 14h.01\"></path><rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\"></rect><path d=\"M5 18v2\"></path><path d=\"M19 18v2\"></path></svg>","Check":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M20 6 9 17l-5-5\"></path></svg>","ChevronLeft":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"m15 18-6-6 6-6\"></path></svg>","ChevronRight":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"m9 18 6-6-6-6\"></path></svg>","CircleAlert":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"></line><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"></line></svg>","CircleCheck":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m9 12 2 2 4-4\"></path></svg>","Clock":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline></svg>","Coffee":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M10 2v2\"></path><path d=\"M14 2v2\"></path><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"></path><path d=\"M6 2v2\"></path></svg>","Coins":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><circle cx=\"8\" cy=\"8\" r=\"6\"></circle><path d=\"M18.09 10.37A6 6 0 1 1 10.34 18\"></path><path d=\"M7 6h1v4\"></path><path d=\"m16.71 13.88.7.71-2.82 2.82\"></path></svg>","CreditCard":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"></rect><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"></line></svg>","FileText":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg>","Flag":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"></path><line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\"></line></svg>","Gift":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"></rect><path d=\"M12 8v13\"></path><path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\"></path><path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\"></path></svg>","GraduationCap":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"></path><path d=\"M22 10v6\"></path><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"></path></svg>","HandHeart":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\"></path><path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"></path><path d=\"m2 15 6 6\"></path><path d=\"M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z\"></path></svg>","Headphones":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"></path></svg>","Hourglass":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M5 22h14\"></path><path d=\"M5 2h14\"></path><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"></path><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"></path></svg>","House":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"></path><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path></svg>","IdCard":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M16 10h2\"></path><path d=\"M16 14h2\"></path><path d=\"M6.17 15a3 3 0 0 1 5.66 0\"></path><circle cx=\"9\" cy=\"11\" r=\"2\"></circle><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"></rect></svg>","Inbox":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"></polyline><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path></svg>","Info":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg>","Landmark":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\"></line><line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\"></line><line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\"></line><line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\"></line><line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\"></line><polygon points=\"12 2 20 7 4 7\"></polygon></svg>","Lock":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"></rect><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path></svg>","LogOut":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"></path><polyline points=\"16 17 21 12 16 7\"></polyline><line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\"></line></svg>","Mail":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"></rect><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"></path></svg>","MapPin":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg>","MessageCircle":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"></path></svg>","Minus":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M5 12h14\"></path></svg>","Navigation":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"></polygon></svg>","Plus":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>","Printer":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"></path><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"></path><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"></rect></svg>","ReceiptText":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\"></path><path d=\"M14 8H8\"></path><path d=\"M16 12H8\"></path><path d=\"M13 16H8\"></path></svg>","RotateCcw":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path></svg>","Route":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><circle cx=\"6\" cy=\"19\" r=\"3\"></circle><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"></path><circle cx=\"18\" cy=\"5\" r=\"3\"></circle></svg>","Scale":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"></path><path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"></path><path d=\"M7 21h10\"></path><path d=\"M12 3v18\"></path><path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\"></path></svg>","ScanLine":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"></path><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"></path><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"></path><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"></path><path d=\"M7 12h10\"></path></svg>","Search":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><path d=\"m21 21-4.3-4.3\"></path></svg>","ShieldCheck":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>","Star":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"></path></svg>","ThumbsDown":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M17 14V2\"></path><path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\"></path></svg>","ThumbsUp":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M7 10v12\"></path><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"></path></svg>","User":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"></path><circle cx=\"12\" cy=\"7\" r=\"4\"></circle></svg>","Users":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>","Utensils":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"></path><path d=\"M7 2v20\"></path><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"></path></svg>","Wallet":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"></path><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"></path></svg>","X":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" color=\"currentColor\" height=\"24\" width=\"24\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"};
+const ic = (n, s = 20, sw) => {
+  let svg = ICONS[n] || '';
+  svg = svg.replace(/ width="[^"]*"/, ` width="${s}"`).replace(/ height="[^"]*"/, ` height="${s}"`);
+  if (sw) svg = svg.replace(/stroke-width="[^"]*"/g, `stroke-width="${sw}"`);
+  return svg;
+};
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = (n) => Number(n || 0).toLocaleString('ko-KR');
+const pts = (n) => `${nf(n)}점`;
+const pad = (n) => String(n).padStart(2, '0');
+const hm = (ts) => { const d = new Date(ts); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const sod = (ts) => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const dayLbl = (ts) => {
+  const dd = Math.round((sod(ts) - sod(Date.now())) / 864e5);
+  if (dd === 0) return '오늘'; if (dd === 1) return '내일'; if (dd === 2) return '모레'; if (dd === -1) return '어제';
+  const d = new Date(ts); return `${d.getMonth() + 1}/${d.getDate()}`;
+};
+const when = (ts) => `${dayLbl(ts)} ${hm(ts)}`;
+const ymd = (ts) => { const d = new Date(ts); return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`; };
+const mins = (m) => (m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ''}` : `${m}분`);
+const ago = (ts) => { const s = (Date.now() - ts) / 1000; if (s < 60) return '방금'; if (s < 3600) return `${Math.floor(s / 60)}분 전`; if (s < 86400) return `${Math.floor(s / 3600)}시간 전`; return `${Math.floor(s / 86400)}일 전`; };
+const uid = () => Math.random().toString(36).slice(2, 9);
+const code4 = () => String(1000 + Math.floor(Math.random() * 9000));
+const SIG = '<svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.6" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1" fill="currentColor"/><rect x="13.8" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>';
+const WIFI = '<svg width="15" height="11" viewBox="0 0 16 12"><path d="M8 11.6l2.3-2.7a3.3 3.3 0 0 0-4.6 0z" fill="currentColor"/><path d="M3.1 6.4a7.1 7.1 0 0 1 9.8 0l-1.5 1.7a4.9 4.9 0 0 0-6.8 0z" fill="currentColor"/><path d="M.5 3.4a11 11 0 0 1 15 0L14 5.1a8.8 8.8 0 0 0-12 0z" fill="currentColor"/></svg>';
+const BAT = '<svg width="25" height="12" viewBox="0 0 26 12"><rect x="0.6" y="0.6" width="21.8" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.2"/><rect x="2.2" y="2.2" width="16.5" height="7.6" rx="1.8" fill="currentColor"/><rect x="23.6" y="4" width="1.8" height="4" rx=".9" fill="currentColor" fill-opacity=".4"/></svg>';
+
+// ================================================================ rules (전면 무료 버전)
+const STATIONS = ['화랑대', '태릉입구', '석계', '공릉', '먹골', '별내'];
+const FARE = { 화랑대: 1000, 태릉입구: 1500, 석계: 2000, 공릉: 2000, 먹골: 2000, 별내: 1000 };
+const ROUTE = (dest) => (dest === '석계' ? ['화랑대', '태릉입구', '석계'] : dest === '태릉입구' ? ['화랑대', '태릉입구'] : [dest]);
+const PICKUPS = ['정문', '중앙도서관 앞', '바울관 앞', '학생회관 앞'];
+const WELCOME = 3000;         // 가입 축하 포인트 (한 번만)
+const VOL_RATE = 5000;       // 봉사시간 1시간 = 5,000P (바꾼 포인트는 학교발전기금으로)
+const FREE = true;        // 전면 무료: 요금·포인트·봉사시간·보상 없음, 신청하고 타는 기능만
+const NOSHOW_LIMIT = 3;       // 노쇼 누적 시 이용 제한
+const EXCHANGE = [
+  { id: 'meal', name: '학생식당 식권 1매', where: '교내 학생식당', cost: 4000, icon: 'Utensils' },
+  { id: 'coffee', name: '아메리카노 1잔', where: '교내 카페', cost: 2500, icon: 'Coffee' },
+  { id: 'print', name: '프린트 50매', where: '중앙도서관', cost: 1500, icon: 'Printer' },
+];
+const BS = { requested: ['수락 대기', 'b-amber'], accepted: ['결제 대기', 'b-blue'], confirmed: ['예약 확정', 'b-green'], boarded: ['탑승 · 운행 중', 'b-navy'], completed: ['운행 완료', 'b-gray'], rejected: ['거절됨', 'b-red'], canceled: ['취소', 'b-gray'], noshow: ['노쇼', 'b-red'], expired: ['기한 만료', 'b-gray'] };
+const HOLD = ['accepted', 'confirmed', 'boarded', 'completed'];
+const LIVE = ['requested', 'accepted', 'confirmed', 'boarded'];
+
+// ================================================================ store (localStorage, 이 브라우저에만 저장)
+const KEY = 'syuber-free-v1';
+let db = null;
+const U = (id) => db.users.find((u) => u.id === id);
+const T = (id) => db.trips.find((t) => t.id === id);
+const B = (id) => db.bookings.find((b) => b.id === id);
+const me = () => (db.session.userId ? U(db.session.userId) : null);
+const isDrv = () => db.session.mode === 'driver';
+const tb = (tid, st) => db.bookings.filter((b) => b.tripId === tid && (!st || st.includes(b.status)));
+const left = (t) => t.seats - tb(t.id, HOLD).length;
+const tripOpen = (t) => t.status === 'open' && t.dep > Date.now() && left(t) > 0;
+const fareOf = (t, drop) => FARE[drop]; // 운행 방식과 상관없이 탑승자는 하차역 요금을 내요
+const routeTxt = (t) => `학교 → ${t.stops.join(' · ')}`;
+const earnedOf = (id) => db.ledger.filter((l) => l.userId === id && l.kind === 'earn').reduce((s, l) => s + l.amount, 0);
+const volMin = (userId, st) => db.vols.filter((v) => v.userId === userId && v.status === st).reduce((s, v) => s + v.min, 0);
+const unread = () => { const u = me(); return u ? db.notices.filter((n) => n.userId === u.id && !n.read).length : 0; };
+function addL(userId, amount, memo, kind = '', at = Date.now()) { const u = U(userId); u.points += amount; db.ledger.unshift({ id: uid(), userId, amount, memo, kind, at }); }
+function note(userId, text, to, at = Date.now()) { db.notices.unshift({ id: uid(), userId, text, to: to || null, at, read: false }); }
+// 학교발전기금: 모은 포인트를 봉사시간으로 바꾸면 그 포인트가 기부되는 곳 (학생처 관리)
+function addFund(amount, memo, at = Date.now()) { db.fund = (db.fund || 0) + amount; (db.fundLog = db.fundLog || []).unshift({ id: uid(), amount, memo, at }); }
+// 충전 포인트(u.cash): 요금·교환권에는 쓰지만 봉사시간으로는 못 바꿔요. 요금은 충전 포인트부터 써요.
+const chargedOf = (id) => db.ledger.filter((l) => l.userId === id && l.kind === 'charge').reduce((s, l) => s + l.amount, 0);
+const volAvail = (u) => Math.max(0, u.points - (u.cash || 0));
+function backCash(b) { if (b.cashUsed) { const r = U(b.riderId); r.cash = (r.cash || 0) + b.cashUsed; b.cashUsed = 0; } }
+// 목적지 도착 정산: 정산대기 포인트 → 운전자 적립
+function settle() { /* 전면 무료: 요금·포인트·보상 없음 */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* 저장 불가 환경 */ } };
+
+function seed() {
+  const now = Date.now();
+  const slot = (m) => { const d = new Date(now + m * 60000); d.setSeconds(0, 0); d.setMinutes(Math.ceil(d.getMinutes() / 10) * 10); return d.getTime(); };
+  const dayAt = (dd, h, m) => { const d = new Date(now); d.setDate(d.getDate() + dd); d.setHours(h, m, 0, 0); return d.getTime(); };
+  const person = (id, name, email, type, dept, roles, extra = {}) => ({ id, name, email, type, dept, roles, points: 0, rating: 4.8, ratingN: 5, trips: 0, noshow: 0, coupons: [], ...extra });
+  db = { v: 4, seededAt: now, fund: 0, fundLog: [], charges: [], users: [
+    person('u1', '새내기', 'freshman@syuin.ac.kr', 'student', '컴퓨터공학부', ['rider'], { rating: 4.9, ratingN: 6 }),
+    person('u2', '달빛', 'moonlight@syuin.ac.kr', 'student', '경영학과', ['rider', 'driver'], { rating: 4.8, ratingN: 23, trips: 21, vehicle: { plate: '12가 3456', model: '아반떼', cls: '준중형 세단', color: '흰색', kind: 'sedan', seats: 3, lic: { kind: '2종 보통', no: '11-19-******-07', until: '2029.08.31' }, ins: { co: '현대해상', from: '2026.03.02', until: '2027.03.02', scope: '본인 한정', plate: '12가 3456' }, ok: true } }),
+    person('u3', '해오름', 'sunrise@syu.ac.kr', 'staff', '신학과 교수', ['rider', 'driver'], { rating: 5.0, ratingN: 14, trips: 14, vehicle: { plate: '34나 5678', model: '팰리세이드', cls: '대형 SUV 7인승', color: '검정', kind: 'suv', seats: 5, lic: { kind: '1종 보통', no: '11-02-******-33', until: '2031.12.31' }, ins: { co: 'DB손해보험', from: '2026.07.15', until: '2027.07.15', scope: '부부 한정', plate: '34나 5678' }, ok: true } }),
+    person('u4', '카풀러1', 'carpool1@syuin.ac.kr', 'student', '간호학과', ['rider'], { rating: 4.7, ratingN: 9 }),
+    person('u5', '초코', 'choco@syuin.ac.kr', 'student', '아트앤디자인학과', ['rider'], { rating: 4.6, ratingN: 4 }),
+    person('u6', '여름', 'summer@syuin.ac.kr', 'student', '영어영문학과', ['rider'], { rating: 4.9, ratingN: 11 }),
+    person('u7', '별빛', 'starlight@syuin.ac.kr', 'student', '물리치료학과', ['rider'], { rating: 4.8, ratingN: 7 }),
+    person('u8', '도토리', 'acorn@syuin.ac.kr', 'student', '식품영양학과', ['rider'], { rating: 4.7, ratingN: 3 }),
+    { id: 'admin', name: '학생처', email: 'carpool-admin@syu.ac.kr', type: 'admin', dept: '학생처', roles: ['admin'], points: 0, rating: 0, ratingN: 0, trips: 0, noshow: 0, coupons: [] },
+  ], trips: [], bookings: [], ledger: [], vols: [], notices: [], session: { userId: null, mode: 'rider' } };
+  const trip = (id, driverId, dep, dest, seats, mode, meet, memo, status = 'open') => { const t = { id, driverId, dep, dest, stops: ROUTE(dest), seats, mode, meet, memo, status, reached: [], at: dep - 5 * 3600e3 }; db.trips.push(t); return t; };
+  const bk = (id, tripId, riderId, pickup, drop, status, o = {}) => {
+    const t = T(tripId); const fare = fareOf(t, drop);
+    const b = { id, tripId, riderId, pickup, drop, fare, mode: t.mode, status, code: ['confirmed', 'boarded', 'completed'].includes(status) ? code4() : null, msg: o.msg || '', at: t.at + 600e3, rated: !!o.rated, dispute: o.dispute || null };
+    db.bookings.push(b);
+    if (status === 'completed') settle(t, b, t.dep + 30 * 60e3);
+    return b;
+  };
+  // 지난 운행
+  trip('p0', 'u2', dayAt(-9, 18, 0), '석계', 3, 'point', '정문', '', 'done');
+  trip('p1', 'u2', dayAt(-2, 18, 20), '태릉입구', 3, 'point', '정문', '', 'done');
+  trip('p2', 'u2', dayAt(-1, 17, 50), '석계', 3, 'point', '정문', '', 'done');
+  trip('p3', 'u3', dayAt(-3, 18, 0), '별내', 4, 'point', '바울관 앞', '', 'done');
+  bk('h0', 'p0', 'u7', '정문', '태릉입구', 'completed', { rated: true });
+  bk('h1', 'p1', 'u1', '정문', '화랑대', 'completed', { rated: true });
+  bk('h2', 'p1', 'u5', '중앙도서관 앞', '태릉입구', 'completed', {});
+  bk('h3', 'p2', 'u8', '정문', '태릉입구', 'completed', { rated: true });
+  bk('h4', 'p3', 'u8', '바울관 앞', '별내', 'completed', { rated: true });
+  bk('h5', 'p3', 'u4', '바울관 앞', '별내', 'completed', { rated: true });
+  // 오늘·내일 운행 (열어 둔 시각 기준)
+  trip('t1', 'u2', slot(45), '석계', 3, 'point', '정문', '트렁크에 짐 실을 수 있어요');
+  trip('t2', 'u3', slot(75), '태릉입구', 4, 'point', '바울관 앞', '연구실 퇴근길에 함께 가요');
+  trip('t3', 'u2', slot(140), '먹골', 2, 'point', '학생회관 앞', '');
+  trip('t5', 'u2', slot(25), '공릉', 1, 'point', '정문', '');
+  trip('t4', 'u3', dayAt(1, 17, 30), '별내', 3, 'point', '정문', '별내 방면 학생 환영해요');
+  trip('t6', 'u3', dayAt(1, 18, 10), '화랑대', 4, 'point', '중앙도서관 앞', '');
+  bk('b1', 't1', 'u4', '정문', '태릉입구', 'confirmed', { paid: true });
+  bk('b2', 't1', 'u5', '중앙도서관 앞', '석계', 'requested', { msg: '캐리어가 하나 있어요' });
+  bk('b3', 't5', 'u6', '정문', '공릉', 'confirmed', { paid: true });
+  bk('b4', 't2', 'u7', '바울관 앞', '화랑대', 'confirmed');
+  note('u2', `초코님이 ${hm(T('t1').dep)} 석계행 카풀에 탑승을 신청했어요`, { v: 'requests' }, now - 600e3);
+  note('u2', `${ymd(dayAt(-2, 18, 50))} 운행을 마쳤어요. 함께 탄 분들이 평가를 남겼어요`, null, dayAt(-2, 19, 0));
+  note('u1', '그저께 화랑대까지 함께 탄 카풀에 평가를 남겨 주셔서 고마워요', null, sod(now) - 864e5 + 20 * 3600e3);
+  db.notices.forEach((n) => { n.read = n.userId === 'u1' && n.text.includes('어제'); });
+  db.ledger.sort((a, b) => b.at - a.at);
+}
+function load() {
+  try { const s = localStorage.getItem(KEY); if (s) { const d = JSON.parse(s); if (d && d.v === 4 && Date.now() - d.seededAt < 6 * 3600e3) { db = d; return; } } } catch (e) { /* ignore */ }
+  seed(); save();
+}
+
+// ================================================================ navigation & rendering
+let nav = [];
+const ui = { sheet: null, form: {}, search: { day: 'all', dest: '', mode: 'all' }, wtab: 'point', atab: 'trips', auth: null, role: null, apply: null, post: null, reg: null, rate: null, disp: null };
+const cur = () => nav[nav.length - 1];
+const homeV = () => { const u = me(); if (!u) return 'landing'; if (u.type === 'admin') return 'admin'; return isDrv() ? 'dhome' : 'rhome'; };
+function go(v, p = {}) { nav.push({ v, p }); ui.sheet = null; render(true); }
+function swap(v, p = {}) { nav[nav.length - 1] = { v, p }; ui.sheet = null; render(true); }
+function back() { if (nav.length > 1) nav.pop(); else nav = [{ v: homeV(), p: {} }]; ui.sheet = null; render(true); }
+function root(v) { nav = [{ v, p: {} }]; ui.sheet = null; render(true); }
+function login(id, mode) {
+  const u = U(id); db.session.userId = id;
+  db.session.mode = mode || (u.type === 'admin' ? 'admin' : u.roles.includes('driver') ? 'driver' : 'rider');
+  Object.assign(ui, { sheet: null, form: {}, auth: null, role: null, apply: null, post: null, reg: null, rate: null, disp: null });
+  nav = [{ v: homeV(), p: {} }]; render(true);
+}
+function toast(msg) {
+  const adminOn = me()?.type === 'admin';
+  const host = adminOn ? document.body : $('#app');
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; host.appendChild(t);
+  setTimeout(() => t.classList.add('out'), 2300); setTimeout(() => t.remove(), 2700);
+}
+const V = {};
+let lastKey = '';
+function render(reset) {
+  save();
+  renderPanel();
+  const u = me();
+  const adminOn = !!u && u.type === 'admin';
+  $('#device').hidden = adminOn; $('#admin').hidden = !adminOn;
+  if (adminOn) { $('#admin').innerHTML = adminView(); return; }
+  if (!nav.length || !V[cur().v]) nav = [{ v: homeV(), p: {} }];
+  const { v, p } = cur();
+  const key = v + JSON.stringify(p);
+  const prev = $('#scr');
+  const st = !reset && key === lastKey && prev ? prev.scrollTop : 0;
+  let out;
+  try { out = V[v](p) || {}; } catch (err) { console.error(err); out = { hdr: hdr('잠시만요'), body: empty('화면을 불러오지 못했어요', err.message) }; }
+  const app = $('#app');
+  app.className = 'screen' + (out.bg ? ' ' + out.bg : '');
+  app.innerHTML = `<div class="island"></div><div class="status"><span>${hm(Date.now())}</span><span class="sti">${SIG}${WIFI}${BAT}</span></div>${out.hdr || ''}<div class="scr" id="scr">${out.body || ''}</div>${out.foot ? `<div class="foot${out.fcls ? ' ' + out.fcls : ''}">${out.foot}</div>` : ''}${out.tabs ? tabBar(out.tabs, out.tab) : ''}${ui.sheet ? sheetHtml() : ''}`;
+  const sc = $('#scr'); if (sc) sc.scrollTop = st;
+  lastKey = key;
+}
+
+// ================================================================ UI pieces
+const hdr = (t, o = {}) => `<div class="hdr">${o.back === false ? '<span class="hsp"></span>' : `<button class="bk" data-a="back" aria-label="뒤로">${ic('ChevronLeft', 24, 2.3)}</button>`}<span class="ht">${t}</span><span class="hr">${o.right || ''}</span></div>`;
+const modeSw = () => `<span class="modesw" role="group" aria-label="이용 모드">${[['rider', '탑승'], ['driver', '운전']].map(([k, l]) => `<button class="${db.session.mode === k ? 'on' : ''}" data-a="mode" data-k="${k}" aria-pressed="${db.session.mode === k}">${l}</button>`).join('')}</span>`;
+const homeHdr = () => { const n = unread(); return `<div class="hdr home"><span class="appic">${ic('CarFront', 18, 2.2)}</span><span class="logo-s">삼육대 카풀</span><span class="hr">${modeSw()}<button class="bell" data-a="go" data-v="notices" aria-label="알림">${ic('Bell', 22, 1.9)}${n ? '<i></i>' : ''}</button></span></div>`; };
+const RT = [['rhome', 'House', '홈'], ['search', 'Search', '카풀 찾기'], ['myres', 'Calendar', '내 예약'], ['history', 'ReceiptText', '이용 내역'], ['my', 'User', 'MY']];
+const DT = [['dhome', 'House', '홈'], ['post', 'Plus', '운행 등록'], ['requests', 'Inbox', '신청 관리'], ['my', 'User', 'MY']];
+function tabBadge(v) {
+  const u = me(); if (!u) return 0;
+  if (v === 'requests') return db.bookings.filter((b) => b.status === 'requested' && T(b.tripId)?.driverId === u.id).length;
+  if (v === 'myres') return db.bookings.filter((b) => b.riderId === u.id && b.status === 'accepted').length;
+  return 0;
+}
+const tabBar = (set, active) => `<nav class="tabs">${(set === 'driver' ? DT : RT).map(([v, i, l], k) => { const n = tabBadge(v); return `<button class="tab${k === active ? ' on' : ''}" data-a="tab" data-v="${v}">${ic(i, 22, k === active ? 2.2 : 1.8)}<span>${l}</span>${n ? `<i class="tb">${n}</i>` : ''}</button>`; }).join('')}</nav>`;
+const avatar = (u, sz = '') => `<span class="av ${sz}${u.type === 'staff' ? ' av-st' : ''}">${esc((u.name || '?').slice(0, 1))}</span>`;
+const typeBadge = (u) => (u.type === 'staff' ? '<span class="badge b-navy">교직원</span>' : u.type === 'admin' ? '<span class="badge b-navy">관리자</span>' : '<span class="badge b-gray">재학생</span>');
+const empty = (t, s = '', extra = '') => `<div class="empty"><div class="et">${t}</div>${s ? `<div class="es">${s}</div>` : ''}${extra}</div>`;
+const kv = (rows) => rows.map(([k, v]) => `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+const modeBanner = () => `<div class="banner point"><span class="bi">${ic('HandHeart', 20)}</span><span><b>무료 탑승</b>요금 없이 같은 학교 구성원끼리 함께 타요</span></div>`;
+const fareRange = (t) => { const f = t.stops.map((s) => FARE[s]); const a = Math.min(...f), b = Math.max(...f); return a === b ? nf(a) : `${nf(a)}~${nf(b)}`; };
+function tripCard(t, dest) {
+  const d = U(t.driverId); const l = left(t); const open = tripOpen(t);
+  const price = `<span class="badge b-green">무료</span>`;
+  const st = open ? `<span class="badge ${l <= 1 ? 'b-amber' : 'b-green'}">잔여 ${l}석</span>` : `<span class="badge b-gray">${t.status === 'open' && t.dep > Date.now() ? '마감' : t.status === 'driving' ? '운행 중' : '종료'}</span>`;
+  return `<button class="card trip${open ? '' : ' off'}" data-a="go" data-v="trip" data-id="${t.id}"><span class="row"><span class="t-time num">${hm(t.dep)}</span><span class="tiny">${dayLbl(t.dep)}</span>${st}</span><span class="t-route">${routeTxt(t)}</span><span class="row"><span class="t-drv">${avatar(d, 'xs')}${esc(d.name)}${d.type === 'staff' ? ' · 교직원' : ''}<span class="star">★ ${d.rating.toFixed(1)}</span></span>${price}</span></button>`;
+}
+function bookingCard(b) {
+  const t = T(b.tripId); const [l, c] = BS[b.status];
+  return `<button class="card bk-card" data-a="go" data-v="booking" data-id="${b.id}"><span class="row"><span class="badge ${c}">${l}</span><span class="tiny">${when(t.dep)} 출발</span></span><span class="t-route">${esc(b.pickup)} → ${b.drop}</span><span class="row"><span class="t-drv">${avatar(U(t.driverId), 'xs')}${esc(U(t.driverId).name)}</span><span class="badge b-green">무료</span></span>${['confirmed', 'boarded'].includes(b.status) ? `<span class="bk-code"><span>탑승 코드</span><b class="num">${b.code}</b></span>` : ''}</button>`;
+}
+function timeline(t, showFare = true) {
+  return `<div class="tl"><div class="it"><span class="dot on"></span><div><div class="nm">학교 · ${esc(t.meet)}</div><div class="ds">${when(t.dep)} 출발</div></div></div>${t.stops.map((s, i) => `<div class="it"><span class="dot${i === t.stops.length - 1 ? ' ring' : ''}"></span><div class="row"><span><span class="nm">${s}</span><span class="ds">${i === t.stops.length - 1 ? '종착' : '경유'}</span></span></div></div>`).join('')}</div>`;
+}
+function seatMap(kind) {
+  return kind === 'suv'
+    ? '<div class="car"><div class="srow"><div class="st drv">운전</div><div class="st ok">1</div></div><div class="srow"><div class="st ok">2</div><div class="st ok">3</div></div><div class="srow"><div class="st ok">4</div><div class="st ok">5</div></div></div>'
+    : '<div class="car"><div class="srow"><div class="st drv">운전</div><div class="st ok">1</div></div><div class="srow"><div class="st ok">2</div><div class="st no">✕</div><div class="st ok">3</div></div></div>';
+}
+function routeArt() {
+  const W = '#fff', S = 'rgba(255,255,255,.55)';
+  const st = (x, y, l, dy = 22, anchor = 'middle') => `<circle cx="${x}" cy="${y}" r="6" fill="#2E62CB" stroke="${W}" stroke-width="3"/><text x="${anchor === 'start' ? x + 12 : x}" y="${anchor === 'start' ? y + 4 : y + dy}" text-anchor="${anchor}" font-size="11.5" fill="${W}" style="font-family:var(--f-ui-b)">${l}</text>`;
+  return `<svg class="routeart" viewBox="0 0 300 132" role="img" aria-label="학교에서 화랑대·태릉입구·석계, 그리고 공릉·먹골·별내로 가는 노선도">
+  <path d="M92 66 L270 66" stroke="${W}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M92 66 L130 28 L200 28 M92 66 L132 106 L200 106 M92 66 L24 66" stroke="${S}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  ${st(150, 66, '화랑대', 21)}${st(204, 66, '태릉입구', 21)}${st(266, 66, '석계', 21)}${st(200, 28, '먹골', 0, 'start')}${st(200, 106, '공릉', 0, 'start')}${st(24, 66, '별내', 21)}
+  <rect x="66" y="52" width="52" height="28" rx="14" fill="${W}"/><text x="92" y="70.5" text-anchor="middle" font-size="12.5" fill="#1E4699" style="font-family:var(--f-ui-b)">학교</text></svg>`;
+}
+
+// ================================================================ views : 공통
+V.landing = () => ({
+  bg: 'bg-brand',
+  body: `<div class="land"><div class="land-top"><span class="kick">SYUBER</span><span class="land-sub">Sahmyook Univ. Carpool</span></div>
+    <h1 class="logo">삼육대<br>카풀</h1>
+    <p class="serif land-tag">학교와 지하철역 사이,<br>같은 길을 가는 우리끼리.</p>
+    ${routeArt()}
+    <ul class="land-feat"><li>${ic('ShieldCheck', 18)}<span><b>학교 메일 인증</b>구성원끼리만 타요</span></li><li>${ic('Coins', 18)}<span><b>무료 탑승</b>요금 없이 함께 타요</span></li><li>${ic('HandHeart', 18)}<span><b>서로 평가</b>믿고 함께 타요</span></li></ul></div>`,
+  foot: `<button class="btn wht" data-a="startAuth">${ic('Mail', 19)}학교 메일로 시작하기</button><button class="btn ghost" data-a="demoSheet">데모 계정으로 둘러보기</button>`,
+  fcls: 'clear',
+});
+V.auth = () => {
+  const a = ui.auth || (ui.auth = { step: 1, type: 'student' });
+  if (!a.type) a.type = 'student';
+  const staff = a.type === 'staff'; const dom = staff ? '@syu.ac.kr' : '@syuin.ac.kr';
+  const typeCard = (k, icon, t, d) => `<button class="opt${a.type === k ? ' on' : ''}" data-a="authType" data-k="${k}">${ic(icon, 24)}<b>${t}</b><small>${d}</small></button>`;
+  return {
+    hdr: hdr('학교 메일 인증'),
+    body: `<div class="lead">학교 메일로<br>삼육대 구성원임을 확인해요</div>
+      <p class="sub">재학생인지 교직원인지 고르고, 그에 맞는 학교 메일로 인증해요. 학번은 받지 않아요.</p>
+      ${a.step === 1 ? `<div class="sec">구분</div><div class="two">${typeCard('student', 'GraduationCap', '재학생', '학생 메일<br>@syuin.ac.kr')}${typeCard('staff', 'Briefcase', '교직원', '교직원 메일<br>@syu.ac.kr')}</div>` : ''}
+      <label class="fld"><span class="lbl">${staff ? '교직원' : '재학생'} 메일 (${dom})</span><input class="inp" name="email" type="email" inputmode="email" autocomplete="email" placeholder="abcd${dom}" value="${esc(ui.form.email || '')}" ${a.step === 2 ? 'readonly' : ''}></label>
+      ${a.err ? `<p class="errt">${esc(a.err)}</p>` : ''}
+      ${a.step === 2 ? `<label class="fld"><span class="lbl">인증 코드 6자리</span><input class="inp code" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" value="${esc(ui.form.code || '')}"></label>
+        <div class="info blue">${ic('Info', 16)}<span>시연이라 메일 대신 여기에 코드를 보여 드려요: <b class="num">${a.code}</b></span></div>
+        <button class="link" data-a="authEdit" style="align-self:flex-start">메일 주소 바꾸기</button>` : ''}
+      <div class="info">${ic('Lock', 16)}<span>메일 주소는 인증에만 쓰고, 다른 이용자에게는 닉네임과 평점만 보여요.</span></div>`,
+    foot: a.step === 1 ? '<button class="btn pri" data-a="sendCode">인증 코드 받기</button>' : '<button class="btn pri" data-a="verify">인증하기</button>',
+  };
+};
+V.role = () => {
+  const staff = ui.auth?.type ? ui.auth.type === 'staff' : (ui.auth?.email || '').endsWith('@syu.ac.kr');
+  if (!ui.role) ui.role = staff ? 'driver' : 'rider';
+  const card = (k, icon, t, d, who) => `<button class="opt${ui.role === k ? ' on' : ''}" data-a="pickRole" data-k="${k}">${ic(icon, 24)}<b>${t}</b><small>${d}<br>${who}</small></button>`;
+  return {
+    hdr: hdr('역할 선택'),
+    body: `<div class="card mini">${ic('ShieldCheck', 18)}<span><b>${staff ? '교직원' : '재학생'}</b> · ${esc(ui.auth?.email || '')} 인증 완료</span></div>
+      <div class="lead">어떻게 이용할까요?</div><p class="sub">운전자로 가입해도 카풀을 탈 수 있어요. 홈 위쪽 버튼으로 탑승·운전을 바로 바꿔요.</p>
+      <div class="two">${card('rider', 'Users', '탑승자', '카풀을 찾아 함께 타요', '재학생 · 교직원')}${card('driver', 'CarFront', '운전자', '태워 주고, 나도 타요', '재학생 · 교직원')}</div>
+      <label class="fld"><span class="lbl">닉네임</span><input class="inp" name="nick" maxlength="10" placeholder="2~10자" value="${esc(ui.form.nick || '')}"></label>
+      ${ui.role === 'driver' ? `<div class="info">${ic('IdCard', 16)}<span>운전자는 다음 화면에서 차량등록증·운전면허증·자동차 보험을 사진으로 인증해요.</span></div>` : ''}
+      <div class="info blue">${ic('Gift', 16)}<span>탑승은 무료예요. 요금, 포인트, 보상 없이 서로 태워 주는 카풀이에요.</span></div>`,
+    foot: '<button class="btn pri" data-a="signup">시작하기</button>',
+  };
+};
+V.notices = () => {
+  const u = me(); const list = db.notices.filter((n) => n.userId === u.id);
+  const html = list.map((n) => `<button class="card notice${n.read ? ' read' : ''}" data-a="notice" data-id="${n.id}"><i class="nd"></i><span>${esc(n.text)}<small>${ago(n.at)}</small></span>${n.to ? ic('ChevronRight', 16) : ''}</button>`).join('');
+  return { hdr: hdr('알림'), body: html || empty('새 알림이 없어요') };
+};
+V.my = () => {
+  const u = me(); const n = unread();
+  const rows = [['vreg', 'CarFront', '차량 · 자격', u.vehicle?.ok ? `${esc(u.vehicle.color)} ${esc(u.vehicle.model)}` : '미등록'], ['notices', 'Bell', '알림', n ? `${n}건` : ''], ['rules', 'FileText', '이용 규칙', ''], ['cs', 'Headphones', '고객센터', '']];
+  return {
+    hdr: hdr('MY', { back: false }),
+    body: `<div class="card prof">${avatar(u, 'lg')}<div class="grow"><div class="nm">${esc(u.name)} ${typeBadge(u)}</div><div class="sub">${esc(u.email)}</div><div class="sub">${esc(u.dept)} · ★ ${u.rating.toFixed(1)} · 노쇼 ${u.noshow}회</div></div></div>
+      <div class="seg">${[['rider', '탑승자 모드'], ['driver', '운전자 모드']].map(([k, l]) => `<button class="${db.session.mode === k ? 'on' : ''}" data-a="mode" data-k="${k}">${l}</button>`).join('')}</div>
+      <div class="card menu">${rows.map(([v, i, l, r]) => `<button class="mrow" data-a="go" data-v="${v}">${ic(i, 20)}<span class="grow">${l}</span><span class="mr">${r}</span>${ic('ChevronRight', 16)}</button>`).join('')}</div>
+      <button class="btn txt" data-a="logout">${ic('LogOut', 16)}로그아웃</button>`,
+    tabs: isDrv() ? 'driver' : 'rider', tab: isDrv() ? 3 : 4,
+  };
+};
+V.rules = () => ({
+  hdr: hdr('이용 규칙'),
+  body: `
+    <div class="card"><div class="sec0">노선 규칙</div><ul class="rules"><li>석계행은 화랑대·태릉입구를, 태릉입구행은 화랑대를 자동으로 거쳐요</li><li>공릉·먹골·별내·화랑대행은 한 역에만 정차해요</li><li>내리는 사람이 없는 중간역은 자동으로 건너뛰어요</li></ul></div>
+    <div class="card"><div class="sec0">무료 탑승</div><ul class="rules"><li>탑승은 무료예요. 요금, 포인트, 보상이 없어요</li><li>신청 → 운전자 수락 → 예약 확정 → 탑승 코드 확인 → 도착 순서로 이용해요</li><li>운전자도 탑승할 수 있어요. 홈 위쪽 버튼으로 탑승·운전을 바꿔요</li></ul></div>
+    <div class="card"><div class="sec0">노쇼</div><ul class="rules"><li>탑승 코드 확인 없이 출발하면 노쇼로 기록돼요</li><li>노쇼 ${NOSHOW_LIMIT}회가 쌓이면 2주 동안 신청할 수 없어요</li></ul></div>`,
+});
+V.cs = () => ({
+  hdr: hdr('고객센터'),
+  body: `<div class="sec">자주 묻는 질문</div>
+    ${[['탑승은 정말 무료인가요?', '네. 요금, 포인트, 보상 없이 같은 학교 구성원끼리 서로 태워 주는 서비스예요.'], ['운전자도 카풀을 탈 수 있나요?', '네. 홈 위쪽의 탑승·운전 버튼으로 바꾸면 돼요.'], ['운행이 취소됐어요', '운전자가 운행을 취소하면 알림으로 알려 드려요. 다른 카풀을 찾아 주세요.'], ['노쇼는 어떻게 처리되나요?', `탑승 코드 확인 없이 차가 출발하면 노쇼로 기록되고, ${NOSHOW_LIMIT}회가 쌓이면 2주 동안 신청할 수 없어요.`], ['운전자에게 문제가 있었어요', '아래에 문의를 남겨 주세요. 학생처가 확인해요.']].map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}
+    <div class="sec">1:1 문의</div>
+    <textarea class="inp" name="csq" maxlength="300" placeholder="불편했던 점이나 궁금한 점을 적어 주세요">${esc(ui.form.csq || '')}</textarea>`,
+  foot: '<button class="btn pri" data-a="csSend">문의 남기기</button>',
+});
+V.result = (p) => {
+  const R = {
+    nopoint: ['CircleAlert', 'red', '포인트가 부족해요', `결제에 <b>${pts(p.need || 0)}</b>가 더 필요해요.<br>포인트를 충전하거나, 요금이 낮은 역에서 내리거나<br>운전해서 포인트를 모을 수 있어요.`, [['포인트 충전하기', 'toCharge', 'pri'], ['다른 카풀 찾기', 'tab:search', 'out']]],
+    canceled: ['CircleCheck', 'blue', '예약을 취소했어요', '운전자에게 취소를 알렸어요.', [['내 예약으로', 'tab:myres', 'pri']]],
+    dispute: ['Scale', 'amber', '이의 제기를 접수했어요', '학생처가 운행 기록(탑승 코드·도착)을 확인하고<br>인정 여부를 결정해요.<br>결과는 알림으로 알려 드려요.', [['이용 내역으로', 'tab:history', 'pri']]],
+    tripDone: ['Flag', 'blue', '운행을 마쳤어요', `탑승자 ${p.n}명을 목적지까지 모셨어요.<br>함께해 주셔서 고마워요.`, [['홈으로', 'tab:dhome', 'pri']]],
+    tripCanceled: ['CircleCheck', 'gray', '운행을 취소했어요', p.n ? `확정된 탑승자 ${p.n}명에게 알렸어요.` : '신청자에게 취소를 알렸어요.', [['홈으로', 'tab:dhome', 'pri']]],
+  }[p.k];
+  const [icon, tone, t, m, btns] = R;
+  return { body: `<div class="hero" style="margin:auto 0"><div class="icirc ic-${tone}">${ic(icon, 32)}</div><div class="lead c" style="margin-top:6px">${t}</div><p class="sub c">${m}</p></div>`, foot: btns.map(([l, a, c]) => `<button class="btn ${c}" data-a="${a.startsWith('tab:') ? 'tab' : a}" data-v="${a.startsWith('tab:') ? a.slice(4) : ''}">${l}</button>`).join('') };
+};
+
+// ================================================================ views : 탑승자
+V.rhome = () => {
+  const u = me();
+  const next = db.bookings.filter((b) => b.riderId === u.id && LIVE.includes(b.status)).sort((a, b) => T(a.tripId).dep - T(b.tripId).dep)[0];
+  const open = db.trips.filter(tripOpen).sort((a, b) => a.dep - b.dep).slice(0, 3);
+  return {
+    hdr: homeHdr(),
+    body: `<div class="hello">${esc(u.name)}님,<br>오늘 어디까지 가세요?</div>
+      <div class="banner point"><span class="bi">${ic('HandHeart', 20)}</span><span><b>탑승은 무료예요</b>요금, 포인트, 보상 없이 같은 학교 구성원끼리 서로 태워 줘요.</span></div>
+      <div class="sec">어디로 갈까요?</div>
+      <div class="chips">${STATIONS.map((s) => `<button class="chip" data-a="quick" data-s="${s}"><b>${s}</b></button>`).join('')}</div>
+      ${next ? `<div class="sec">다가오는 예약</div>${bookingCard(next)}` : ''}
+      <div class="sec row">곧 출발하는 카풀<button class="link" data-a="tab" data-v="search">전체 보기</button></div>
+      ${open.map((t) => tripCard(t)).join('') || empty('지금은 열린 카풀이 없어요')}
+      <p class="serif quote">같은 길, 함께 가면 더 가볍습니다.</p>`,
+    tabs: 'rider', tab: 0,
+  };
+};
+V.search = () => {
+  const s = ui.search;
+  let list = db.trips.filter((t) => t.status !== 'done' && t.status !== 'canceled');
+  if (s.day !== 'all') list = list.filter((t) => dayLbl(t.dep) === (s.day === 'today' ? '오늘' : '내일'));
+  if (s.dest) list = list.filter((t) => t.stops.includes(s.dest));
+  list.sort((a, b) => (tripOpen(b) - tripOpen(a)) || a.dep - b.dep);
+  return {
+    hdr: hdr('카풀 찾기', { back: false }),
+    body: `<div class="seg">${[['all', '전체'], ['today', '오늘'], ['tomorrow', '내일']].map(([k, l]) => `<button class="${s.day === k ? 'on' : ''}" data-a="sday" data-k="${k}">${l}</button>`).join('')}</div>
+      <div class="sec">내릴 역</div>
+      <div class="chips">${['', ...STATIONS].map((st) => `<button class="chip${s.dest === st ? ' on' : ''}" data-a="sdest" data-s="${st}">${st ? `<b>${st}</b>` : '<b>전체</b>'}</button>`).join('')}</div>
+      <div class="row cnt"><span>${list.length}건</span><span class="tiny">출발 시각순 · 마감은 아래로</span></div>
+      ${list.map((t) => tripCard(t, s.dest)).join('') || empty('조건에 맞는 카풀이 없어요', '다른 역이나 날짜를 골라 보세요')}`,
+    tabs: 'rider', tab: 1,
+  };
+};
+V.trip = ({ id }) => {
+  const t = T(id); const d = U(t.driverId); const u = me(); const l = left(t); const open = tripOpen(t);
+  const mine = db.bookings.find((b) => b.tripId === t.id && b.riderId === u.id && [...LIVE, 'completed'].includes(b.status));
+  let foot;
+  if (t.driverId === u.id) foot = '<button class="btn dis" disabled>내가 올린 운행이에요</button>';
+  else if (mine) foot = `<button class="btn out" data-a="go" data-v="booking" data-id="${mine.id}">내 신청 보기</button>`;
+  else if (!open) foot = `<button class="btn dis" disabled>${l <= 0 ? '좌석이 모두 찼어요' : '마감된 카풀이에요'}</button>`;
+  else foot = `<button class="btn pri" data-a="go" data-v="apply" data-id="${t.id}">참여 신청하기</button>`;
+  return {
+    hdr: hdr('카풀 상세'),
+    body: `${modeBanner(t)}
+      <div class="card drv">${avatar(d)}<div class="grow"><div class="nm">${esc(d.name)} ${typeBadge(d)}</div><div class="sub">★ ${d.rating.toFixed(1)} (${d.ratingN}) · 운행 ${d.trips}회</div></div><div class="veh"><span>${esc(d.vehicle.color)} ${esc(d.vehicle.model)}</span><span class="lock">${ic('Lock', 11)}번호는 확정 후 공개</span></div></div>
+      <div class="card"><div class="row"><span class="sec0" style="margin:0">경로</span><span class="badge ${open ? 'b-green' : 'b-gray'}">${open ? `잔여 ${l} / ${t.seats}석` : '마감'}</span></div>${timeline(t)}</div>
+      ${t.memo ? `<div class="card memo">${ic('MessageCircle', 16)}<span>${esc(t.memo)}</span></div>` : ''}
+      <div class="card"><div class="sec0">이용 규칙</div><ul class="rules"><li>출발 5분 전까지 ${esc(t.meet)}에 와 주세요</li><li>탈 때 4자리 탑승 코드를 운전자에게 보여 줘요</li><li>못 타게 되면 출발 전에 꼭 취소해 주세요</li></ul></div>`,
+    foot,
+  };
+};
+V.apply = ({ id }) => {
+  const t = T(id); const u = me();
+  if (!ui.apply || ui.apply.id !== id) ui.apply = { id, pickup: t.meet, drop: t.stops[t.stops.length - 1], agree: false };
+  const a = ui.apply; const fare = fareOf(t, a.drop);
+  const short = false;
+  return {
+    hdr: hdr('참여 신청'),
+    body: `<div class="card mini"><span class="t-time num">${hm(t.dep)}</span><span><b>${dayLbl(t.dep)}</b> · ${routeTxt(t)} · ${esc(U(t.driverId).name)}</span></div>
+      <div class="sec">탈 곳</div><div class="chips">${PICKUPS.map((p) => `<button class="chip${a.pickup === p ? ' on' : ''}" data-a="apick" data-s="${p}">${p}${p === t.meet ? ' <span class="fare">운전자 지정</span>' : ''}</button>`).join('')}</div>
+      <div class="sec">내릴 곳</div><div class="chips">${t.stops.map((s) => `<button class="chip${a.drop === s ? ' on' : ''}" data-a="adrop" data-s="${s}"><b>${s}</b></button>`).join('')}</div>
+      <div class="card">${kv([['요금', '무료']])}<p class="tiny" style="margin-top:6px">운전자가 수락하면 바로 예약이 확정되고 탑승 코드가 나와요.</p></div>
+      ${short ? `<div class="info red">${ic('CircleAlert', 16)}<span>포인트가 ${pts(fare - u.points)} 부족해요. 운전자가 수락하면 결제할 때 바로 충전할 수 있어요.</span></div>` : ''}
+      <label class="fld"><span class="lbl">운전자에게 한마디 (선택)</span><input class="inp" name="amsg" maxlength="40" placeholder="예: 캐리어가 하나 있어요" value="${esc(ui.form.amsg || '')}"></label>
+      <button class="agree${a.agree ? ' on' : ''}" data-a="aagree">${ic(a.agree ? 'CircleCheck' : 'Check', 20)}<span>탑승 코드 확인과 노쇼 정책(노쇼 ${NOSHOW_LIMIT}회 시 2주 이용 제한)에 동의해요</span></button>`,
+    foot: `<button class="btn pri" data-a="apply" ${a.agree ? '' : 'disabled'}>신청하기</button>`,
+  };
+};
+V.booking = ({ id }) => {
+  const b = B(id); const t = T(b.tripId); const d = U(t.driverId);
+  const steps = ['신청', '운전자 수락', '예약 확정'];
+  const idx = { requested: 1, accepted: 2 }[b.status] ?? steps.length;
+  const stepper = `<div class="stepper">${steps.map((s, i) => `<div class="stp${i < idx ? ' done' : i === idx ? ' now' : ''}"><i>${i < idx ? '✓' : i + 1}</i>${s}</div>`).join('')}</div>`;
+  const info = kv([['출발', when(t.dep)], ['탈 곳', esc(b.pickup)], ['내릴 곳', b.drop], ['요금', '무료'], ['운전자', `${esc(d.name)} · ★ ${d.rating.toFixed(1)}`]]);
+  const canCancel = ['requested', 'accepted', 'confirmed'].includes(b.status) && t.dep > Date.now() && t.status === 'open';
+  let head = '', foot = '', extra = '';
+  if (b.status === 'requested') {
+    head = `<div class="hero"><div class="icirc ic-amber">${ic('Hourglass', 30)}</div><div class="lead c">운전자 수락을 기다리고 있어요</div><p class="sub c">수락되면 알림으로 알려 드려요.</p></div>${stepper}`;
+    extra = `<div class="info">${ic('Info', 16)}<span>시연 팁: 왼쪽 데모 패널에서 운전자 <b>${esc(d.name)}</b> 계정으로 바꿔 수락해 보세요.</span></div>`;
+    foot = `<button class="btn dan" data-a="cancelB" data-id="${b.id}">신청 취소</button>`;
+  } else if (b.status === 'accepted') {
+    head = `<div class="hero"><div class="icirc ic-blue">${ic('CircleCheck', 30)}</div><div class="lead c">운전자가 수락했어요</div><p class="sub c">30분 안에 포인트로 결제하면 좌석이 확정돼요.</p></div>${stepper}`;
+    foot = `<button class="btn pri" data-a="go" data-v="pay" data-id="${b.id}">${pts(b.fare)} 결제하기</button><button class="btn txt" data-a="cancelB" data-id="${b.id}">신청 취소</button>`;
+  } else if (b.status === 'confirmed') {
+    head = `<div class="card codecard"><div class="sec0" style="margin-bottom:4px">탑승 코드</div><div class="codebig">${b.code.split('').map((c) => `<span>${c}</span>`).join('')}</div><p class="tiny">탈 때 운전자에게 보여 주세요</p></div>${stepper}`;
+    extra = `<div class="card">${kv([['차량', `${esc(d.vehicle.color)} ${esc(d.vehicle.model)} · <b>${esc(d.vehicle.plate)}</b>`], ['만나는 곳', `${esc(b.pickup)} · ${hm(t.dep - 5 * 60e3)}까지`]])}</div>`;
+    foot = canCancel ? `<button class="btn dan" data-a="cancelB" data-id="${b.id}">예약 취소</button>` : '';
+  } else if (b.status === 'boarded') {
+    head = `<div class="hero"><div class="icirc ic-blue">${ic('Navigation', 30)}</div><div class="lead c">탑승했어요 · 운행 중</div><p class="sub c">${b.drop}에 도착하면 운행이 완료돼요.</p></div>`;
+    extra = `<div class="card">${timeline(t, false)}</div>`;
+  } else if (b.status === 'completed') {
+    const within = Date.now() - (b.doneAt || t.dep) < 24 * 3600e3;
+    head = `<div class="hero"><div class="icirc ic-green">${ic('MapPin', 30)}</div><div class="lead c">${b.drop}에 도착했어요</div><p class="sub c">함께해 주셔서 고마워요. 운전자를 평가해 주세요.</p></div>`;
+    if (b.dispute) extra = `<div class="info ${b.dispute.status === 'open' ? '' : 'blue'}">${ic('Scale', 16)}<span>이의 제기 · ${esc(b.dispute.reason)}<br><b>${b.dispute.status === 'open' ? '학생처 확인 중' : b.dispute.status === 'refunded' ? '인정됐어요 · 운전자 점수 회수' : '그대로 유지하기로 결정됐어요'}</b></span></div>`;
+    foot = `${b.rated ? '<button class="btn dis" disabled>평가를 남겼어요</button>' : `<button class="btn pri" data-a="go" data-v="rate" data-id="${b.id}">${ic('Star', 18)}운전자 평가하기</button>`}`;
+  } else {
+    const M = { rejected: ['X', 'red', '운전자가 신청을 거절했어요', '다른 카풀을 찾아보세요.'], canceled: ['CircleCheck', 'gray', '취소된 예약이에요', '운전자에게 알렸어요.'], noshow: ['Clock', 'red', '노쇼로 처리됐어요', `탑승 코드가 확인되지 않아 노쇼 기록이 남았어요 (누적 ${me().noshow}회).`], expired: ['Clock', 'gray', '기한이 지났어요', '결제 전에 운행이 출발했어요.'] }[b.status];
+    head = `<div class="hero"><div class="icirc ic-${M[1]}">${ic(M[0], 30)}</div><div class="lead c">${M[2]}</div><p class="sub c">${M[3]}</p></div>`;
+    foot = '<button class="btn pri" data-a="tab" data-v="search">다른 카풀 찾기</button>';
+  }
+  return { hdr: hdr(BS[b.status][0]), body: `${head}${extra}<div class="card">${info}</div>`, foot };
+};
+V.pay = ({ id }) => {
+  const b = B(id); const u = me(); const t = T(b.tripId);
+  return {
+    hdr: hdr('포인트 결제'),
+    body: `<div class="paybox"><span class="pl" style="color:var(--gray)">결제할 포인트</span><span class="pbig num">${nf(b.fare)}<small>P</small></span><span class="sub">${when(t.dep)} · ${esc(b.pickup)} → ${b.drop}</span></div>
+      <div class="card">${kv([['보유 포인트', pts(u.points)], ['결제 후 잔액', u.points >= b.fare ? pts(u.points - b.fare) : '<span style="color:var(--red)">부족</span>']])}</div>
+      ${u.points < b.fare ? `<div class="info red">${ic('CircleAlert', 16)}<span>${pts(b.fare - u.points)}가 부족해요. 충전하고 바로 결제할 수 있어요.</span></div>` : ''}
+      ${earnedOf(u.id) ? `<div class="info">${ic('Wallet', 16)}<span>운전해서 번 포인트(${pts(earnedOf(u.id))})도 같은 지갑이라 요금으로 바로 결제돼요.</span></div>` : ''}
+      <div class="info blue">${ic('ShieldCheck', 16)}<span>결제한 포인트는 <b>정산대기</b>로 보관되다가 목적지에 도착해 운행이 완료되면 운전자에게 지급돼요. 출발 전에 취소하면 모두 돌려받아요.</span></div>
+      <p class="tiny c">실제 돈은 오가지 않아요 · 포인트는 현금으로 바꿀 수 없어요</p>`,
+    foot: u.points >= b.fare ? `<button class="btn pri" data-a="pay" data-id="${b.id}">${pts(b.fare)} 결제하기</button>` : `<button class="btn pri" data-a="toCharge" data-need="${b.fare - u.points}">${ic('Plus', 18)}부족한 ${pts(b.fare - u.points)} 충전하기</button>`,
+  };
+};
+V.myres = () => {
+  const u = me(); const list = db.bookings.filter((b) => b.riderId === u.id && LIVE.includes(b.status)).sort((a, b) => T(a.tripId).dep - T(b.tripId).dep);
+  return { hdr: hdr('내 예약', { back: false }), body: list.map(bookingCard).join('') || empty('예약한 카풀이 없어요', '카풀 찾기에서 함께 갈 차를 찾아보세요', '<button class="btn sm pri" data-a="tab" data-v="search">카풀 찾기</button>'), tabs: 'rider', tab: 2 };
+};
+V.history = () => {
+  const u = me(); const list = db.bookings.filter((b) => b.riderId === u.id && !LIVE.includes(b.status)).sort((a, b) => T(b.tripId).dep - T(a.tripId).dep);
+  const ms = new Date(); ms.setDate(1); ms.setHours(0, 0, 0, 0);
+  const month = list.filter((b) => b.status === 'completed' && T(b.tripId).dep >= ms.getTime());
+  const used = month.reduce((s, b) => s + b.fare, 0);
+  return {
+    hdr: hdr('이용 내역', { back: false }),
+    body: `<div class="stats"><div><span class="sv num">${month.length}</span><span class="sl">이번 달 이용</span></div><div><span class="sv num">${month.filter((b) => b.rated).length}</span><span class="sl">평가 남김</span></div><div><span class="sv num">${u.noshow}</span><span class="sl">노쇼</span></div></div>
+      ${list.map((b) => { const t = T(b.tripId); const [l, c] = BS[b.status]; return `<button class="card row" data-a="go" data-v="booking" data-id="${b.id}"><span><b class="t-route" style="display:block">${ymd(t.dep)} · 학교 → ${b.drop}</b><span class="tiny">${esc(U(t.driverId).name)} · ${esc(b.pickup)} 탑승${b.dispute ? ' · 이의 제기' : ''}${b.status === 'completed' && !b.rated ? ' · <b style="color:var(--blue)">평가 남기기</b>' : ''}</span></span><span style="text-align:right;flex:none"><span class="fare-v num" style="display:block"><small>무료</small></span><span class="badge ${c}">${l}</span></span></button>`; }).join('') || empty('아직 이용 내역이 없어요')}`,
+    tabs: 'rider', tab: 3,
+  };
+};
+V.rate = ({ id }) => {
+  const b = B(id); const t = T(b.tripId); const d = U(t.driverId);
+  if (!ui.rate || ui.rate.id !== id) ui.rate = { id, good: null, tags: [] };
+  const r = ui.rate;
+  const GOOD = ['시간 약속을 잘 지켜요', '운전이 편안해요', '친절해요', '차가 깨끗해요'];
+  const BAD = ['늦게 왔어요', '운전이 불편했어요', '약속 장소가 달랐어요', '연락이 잘 안 됐어요'];
+  return {
+    hdr: hdr('상호 평가'),
+    body: `<div class="hero">${avatar(d, 'lg')}<div class="lead c">${esc(d.name)}님과의 카풀은 어땠나요?</div><p class="sub c">${when(t.dep)} · 학교 → ${b.drop}</p></div>
+      <div class="thumbs"><button class="th${r.good === true ? ' on' : ''}" data-a="rgood" data-k="1">${ic('ThumbsUp', 26)}<span>좋았어요</span></button><button class="th bad${r.good === false ? ' on' : ''}" data-a="rgood" data-k="0">${ic('ThumbsDown', 26)}<span>아쉬웠어요</span></button></div>
+      ${r.good === null ? '' : `<div class="chips">${(r.good ? GOOD : BAD).map((x) => `<button class="chip${r.tags.includes(x) ? ' on' : ''}" data-a="rtag" data-s="${x}">${x}</button>`).join('')}</div>`}
+      <p class="tiny c">평가는 익명으로 운전자 평점에 반영돼요.</p>`,
+    foot: `<button class="btn pri" data-a="rate" ${r.good === null ? 'disabled' : ''}>평가 완료</button>`,
+  };
+};
+V.dispute = ({ id }) => {
+  const b = B(id);
+  if (!ui.disp || ui.disp.id !== id) ui.disp = { id, reason: '' };
+  const R = ['목적지 전 역에서 내려 주셨어요', '운행 자체가 없었어요', '요금이 잘못 계산됐어요', '기타'];
+  return {
+    hdr: hdr('이의 제기'),
+    body: `<div class="lead">무엇이 달랐나요?</div><p class="sub">운행 완료 후 24시간 안에만 접수할 수 있어요. 학생처가 탑승 코드·도착 기록을 확인해 결정해요.</p>
+      <div class="chips">${R.map((x) => `<button class="chip${ui.disp.reason === x ? ' on' : ''}" data-a="dreason" data-s="${x}">${x}</button>`).join('')}</div>
+      <label class="fld"><span class="lbl">자세한 내용</span><textarea class="inp" name="dtext" maxlength="200" placeholder="상황을 적어 주세요">${esc(ui.form.dtext || '')}</textarea></label>
+      <div class="info">${ic('Info', 16)}<span>인정되면 이 운행에서 운전자가 받은 봉사 점수 ${pts(b.fare)}가 회수돼요.</span></div>`,
+    foot: `<button class="btn pri" data-a="dispute" ${ui.disp.reason ? '' : 'disabled'}>이의 제기 접수</button>`,
+  };
+};
+
+// ================================================================ views : 운전자
+V.dhome = () => {
+  const u = me(); const veh = u.vehicle;
+  const mine = db.trips.filter((t) => t.driverId === u.id && ['open', 'driving'].includes(t.status)).sort((a, b) => a.dep - b.dep);
+  const pending = tabBadge('requests');
+  const ms = new Date(); ms.setDate(1); ms.setHours(0, 0, 0, 0);
+  const earned = db.ledger.filter((l) => l.userId === u.id && l.kind === 'earn' && l.at >= ms.getTime()).reduce((s, l) => s + l.amount, 0);
+  const done = db.trips.filter((t) => t.driverId === u.id && t.status === 'done' && t.dep >= ms.getTime()).length;
+  const vA = volMin(u.id, 'approved'), vP = volMin(u.id, 'pending');
+  return {
+    hdr: homeHdr(),
+    body: `<div class="hello">운전자 ${esc(u.name)}님,<br>오늘도 안전 운행해요</div>
+      ${!veh?.ok ? `<button class="card cta" data-a="go" data-v="vreg">${ic('IdCard', 24)}<span><b>차량·자격 등록이 필요해요</b><small>차량등록증·면허증·보험증권을 찍으면 자동으로 확인돼요</small></span>${ic('ChevronRight', 18)}</button>` : ''}
+      <div class="stats"><div><span class="sv num">${done}</span><span class="sl">이번 달 운행</span></div><div><span class="sv num">${db.bookings.filter((b) => b.status === 'completed' && T(b.tripId).driverId === u.id).length}</span><span class="sl">함께 탄 사람</span></div><div><span class="sv num">★ ${u.rating.toFixed(1)}</span><span class="sl">내 평점</span></div></div>
+      <button class="card cta" data-a="rideNow">${ic('Search', 22)}<span><b>나도 카풀 타기</b><small>탑승은 무료예요 · 운전하지 않는 날 함께 타요</small></span>${ic('ChevronRight', 18)}</button>
+      ${pending ? `<button class="alert" data-a="tab" data-v="requests">${ic('Inbox', 18)}<span>새 탑승 신청 <b>${pending}건</b>이 기다리고 있어요</span>${ic('ChevronRight', 18)}</button>` : ''}
+      <div class="sec row">내 운행<button class="link" data-a="tab" data-v="post">+ 운행 등록</button></div>
+      ${mine.map(driverTripCard).join('') || empty('예정된 운행이 없어요', '하교·퇴근길에 운행을 올려 보세요')}
+      <p class="serif quote">빈 좌석 하나가 누군가의 하굣길이 됩니다.</p>`,
+    tabs: 'driver', tab: 0,
+  };
+};
+const seatBar = (t) => { const n = tb(t.id, HOLD).length; return `<div class="seatbar"><span>좌석</span><span class="bar"><i style="width:${Math.min(100, (n / t.seats) * 100)}%"></i></span><span>${n}/${t.seats}</span></div>`; };
+function driverTripCard(t) {
+  const req = tb(t.id, ['requested']).length;
+  return `<div class="card rq"><div class="row"><span><b class="num t-time">${hm(t.dep)}</b> <span class="tiny">${dayLbl(t.dep)}</span></span>${t.status === 'driving' ? '<span class="badge b-navy">운행 중</span>' : `<span class="badge b-green">무료</span>`}</div><div class="t-route">${routeTxt(t)}</div>${seatBar(t)}
+    <div class="row2">${t.status === 'driving' ? `<button class="btn sm pri" data-a="go" data-v="drive" data-id="${t.id}">${ic('Navigation', 16)}운행 화면</button>` : `<button class="btn sm out" data-a="tab" data-v="requests">신청 관리${req ? ` · ${req}` : ''}</button><button class="btn sm pri" data-a="go" data-v="board" data-id="${t.id}">${ic('ShieldCheck', 16)}탑승 확인</button>`}</div></div>`;
+}
+// 시연용 차량 20종 · sedan = 5인승 이하(3석 공개), suv = 7인승 이상(5석 공개)
+const VEHICLES = [['모닝', '경차', 'sedan'], ['레이', '경차', 'sedan'], ['캐스퍼', '경형 SUV', 'sedan'], ['아반떼', '준중형 세단', 'sedan'], ['K3', '준중형 세단', 'sedan'], ['쏘나타', '중형 세단', 'sedan'], ['K5', '중형 세단', 'sedan'], ['그랜저', '준대형 세단', 'sedan'], ['K8', '준대형 세단', 'sedan'], ['제네시스 G80', '대형 세단', 'sedan'], ['아이오닉 5', '전기 SUV', 'sedan'], ['EV6', '전기 SUV', 'sedan'], ['코나', '소형 SUV', 'sedan'], ['셀토스', '소형 SUV', 'sedan'], ['투싼', '준중형 SUV', 'sedan'], ['스포티지', '준중형 SUV', 'sedan'], ['싼타페', '중형 SUV', 'sedan'], ['쏘렌토', '중형 SUV', 'sedan'], ['팰리세이드', '대형 SUV 7인승', 'suv'], ['카니발', '승합 9인승', 'suv']];
+const COLORS = ['흰색', '검정', '회색', '은색', '진청색', '빨강', '하늘색', '베이지'];
+const seatNote = (v) => (v.kind === 'suv' ? `${v.cls || '대형 SUV'} · 운전석을 빼고 5석까지 열 수 있어요` : `${v.cls || '승용차'} · 운전석과 불편한 뒷좌석 가운데를 빼고 3석이에요`);
+const regSteps = (r) => { const done = [!!(r && r.draft), !!(r && r.lic), !!(r && r.ins)]; const now = done.indexOf(false); return `<div class="stepper">${['차량등록증', '운전면허증', '자동차 보험'].map((s, i) => `<div class="stp${done[i] ? ' done' : i === now ? ' now' : ''}"><i>${done[i] ? '✓' : i + 1}</i>${s}</div>`).join('')}</div>`; };
+V.vreg = () => {
+  const u = me();
+  if (!ui.reg) ui.reg = { stage: u.vehicle?.ok ? 'done' : 'upload', lic: false, ins: false, scanning: false, draft: null };
+  const r = ui.reg;
+  if (r.stage === 'done' && u.vehicle) {
+    const v = u.vehicle;
+    return { hdr: hdr('차량 · 자격'), body: `<div class="card">${kv([['차량 번호', esc(v.plate)], ['차종', esc(v.cls ? `${v.model} · ${v.cls}` : v.model)], ['색상', esc(v.color)], ['운전면허', v.lic ? `${esc(v.lic.kind)} · 적성검사 ${esc(v.lic.until)}까지` : '-'], ['자동차 보험', v.ins ? `${esc(v.ins.co)} · ${esc(v.ins.until)}까지 · ${esc(v.ins.scope)}` : '-'], ['등록 상태', '<span class="badge b-green">학생처 확인 완료</span>']])}</div>
+      <div class="card"><div class="seatwrap">${seatMap(v.kind)}<div><div class="sec0">최대 공개 좌석</div><div class="seatnum num">${v.seats}석</div><p class="tiny">${seatNote(v)}</p></div></div></div>
+      <button class="btn out" data-a="regAgain">다른 차량으로 다시 등록</button>`, foot: isDrv() ? '<button class="btn pri" data-a="tab" data-v="post">운행 등록하러 가기</button>' : '<button class="btn pri" data-a="mode" data-k="driver">운전자 모드로 바꾸기</button>' };
+  }
+  if (r.stage === 'review' && r.draft) {
+    const v = r.draft;
+    const auto = (k, val) => `<div class="kv"><span class="k">${k}</span><span class="auto"><span class="v">${esc(val)}</span><span class="badge b-blue">자동</span></span></div>`;
+    const docCard = (k) => {
+      const L = k === 'lic' ? { t: '운전면허증', ic: 'IdCard', go: '운전면허증 촬영하기', hint: '면허 종류와 적성검사 기간을 확인해요', busy: '면허증을 읽는 중…' } : { t: '자동차 보험', ic: 'ShieldCheck', go: '자동차 보험증권 촬영하기', hint: '보험사 · 보험 기간 · 차량 번호를 확인해요', busy: '보험증권을 읽는 중…' };
+      if (r.scanDoc === k) return `<div class="upload sm busy">${ic('ScanLine', 26)}<b>${L.busy}</b><small>${L.hint}</small></div>`;
+      const x = r[k];
+      if (!x) return `<button class="upload sm" data-a="docScan" data-k="${k}">${ic(L.ic, 26)}<b>${L.go}</b><small>${L.hint} · 시연용 자동 인식</small></button>`;
+      const rows = k === 'lic' ? auto('면허 종류', x.kind) + auto('면허 번호', x.no) + auto('적성검사', `${x.until}까지`) : auto('보험사', x.co) + auto('보험 기간', `${x.from} ~ ${x.until}`) + auto('운전자 범위', x.scope) + auto('차량 번호', `${x.plate} · 등록증과 일치`) + auto('대인배상 Ⅱ', '무한');
+      return `<div class="card doc"><div class="row"><span class="sec0" style="margin:0">${L.t}</span><span class="badge b-green">${ic('Check', 12)}확인 완료</span></div>${rows}</div>`;
+    };
+    return { hdr: hdr('차량 · 자격 등록'), body: `${regSteps(r)}<div class="lead">등록증에서 읽어 왔어요</div><p class="sub">자동으로 채운 값은 직접 고칠 수 없어요. 다르면 다시 촬영해 주세요.</p>
+      <div class="card">${auto('차량 번호', v.plate)}${auto('차종', `${v.model} · ${v.cls}`)}${auto('색상', v.color)}</div>
+      <div class="card"><div class="seatwrap">${seatMap(v.kind)}<div><div class="sec0">좌석 수 자동 설정</div><div class="seatnum num">${v.seats}석</div><p class="tiny">${seatNote(v)}</p></div></div></div>
+      <div class="sec">운전 자격 · 보험 확인</div>${docCard('lic')}${docCard('ins')}
+      <button class="link" data-a="regAgain" style="align-self:center">차량등록증 다시 촬영하기</button>`, foot: `<button class="btn pri" data-a="regSubmit" ${r.lic && r.ins ? '' : 'disabled'}>${r.lic && r.ins ? '등록 신청' : `${r.lic ? '자동차 보험' : '운전면허증'} 확인이 남았어요`}</button>` };
+  }
+  return { hdr: hdr('차량 · 자격 등록'), body: `${regSteps(r)}<div class="lead">차량등록증으로<br>차량 정보를 자동 입력해요</div><p class="sub">번호·차종·색상을 직접 적지 않아요. 등록증을 찍으면 읽어 오고, 좌석 수도 차종에 맞춰 정해져요.</p>
+    ${r.scanning ? `<div class="upload busy">${ic('ScanLine', 30)}<b>등록증을 읽는 중…</b><small>번호 · 차종 · 색상을 확인하고 있어요</small></div>` : `<button class="upload" data-a="ocr">${ic('Camera', 30)}<b>차량등록증 촬영하기</b><small>시연용 · 누를 때마다 20종 차량 중 하나가 무작위로 인식돼요</small></button>`}
+    <div class="info">${ic('Info', 16)}<span>승용차와 5인승 SUV는 불편한 뒷좌석 가운데를 빼고 3석, 7인승 이상 대형 SUV·승합은 5석으로 자동 설정돼요.</span></div><p class="tiny">다음 단계에서 운전면허증과 자동차 보험증권도 사진으로 확인해요.</p>` };
+};
+const nextSlot = () => { const d = new Date(Date.now() + 40 * 60e3); d.setMinutes(Math.ceil(d.getMinutes() / 10) * 10, 0, 0); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+V.post = () => {
+  const u = me();
+  if (!u.vehicle?.ok) return { hdr: hdr('운행 등록', { back: false }), body: empty('차량 등록이 먼저 필요해요', '차량등록증·면허증·보험 사진으로 1분이면 끝나요', '<button class="btn sm pri" data-a="go" data-v="vreg">차량·자격 등록</button>'), tabs: 'driver', tab: 1 };
+  if (!ui.post) ui.post = { day: 0, time: nextSlot(), dest: '석계', meet: '정문', seats: u.vehicle.seats, mode: 'point' };
+  const f = ui.post; f.seats = Math.min(f.seats, u.vehicle.seats);
+  return {
+    hdr: hdr('운행 등록', { back: false }),
+    body: `<div class="sec">출발 날짜</div><div class="seg">${['오늘', '내일', '모레'].map((l, i) => `<button class="${f.day === i ? 'on' : ''}" data-a="pday" data-k="${i}">${l}</button>`).join('')}</div>
+      <label class="fld"><span class="lbl">출발 시각</span><input class="inp" type="time" name="ptime" step="600" value="${esc(ui.form.ptime || f.time)}"></label>
+      <div class="sec">종착역</div><div class="chips">${STATIONS.map((s) => `<button class="chip${f.dest === s ? ' on' : ''}" data-a="pdest" data-s="${s}"><b>${s}</b></button>`).join('')}</div>
+      <div class="route-pre">${ic('Route', 16)}<span>자동 경로 · 학교 → ${ROUTE(f.dest).join(' → ')}</span></div>
+      <div class="sec">만나는 곳</div><div class="chips">${PICKUPS.map((p) => `<button class="chip${f.meet === p ? ' on' : ''}" data-a="pmeet" data-s="${p}">${p}</button>`).join('')}</div>
+      <div class="sec">공개 좌석</div>
+      <div class="card"><div class="stepper2"><button data-a="pseat" data-k="-1" aria-label="좌석 줄이기" ${f.seats <= 1 ? 'disabled' : ''}>${ic('Minus', 18)}</button><span class="num">${f.seats}석</span><button data-a="pseat" data-k="1" aria-label="좌석 늘리기" ${f.seats >= u.vehicle.seats ? 'disabled' : ''}>${ic('Plus', 18)}</button></div><p class="tiny" style="margin-top:8px">최대 ${u.vehicle.seats}석 · 짐을 싣거나 동승자가 있으면 1석부터 줄여서 열 수 있어요.</p></div>
+      <div class="info blue">${ic('HandHeart', 16)}<span>탑승은 무료예요. 요금이나 보상 없이 같은 학교 구성원끼리 함께 타요.</span></div>
+      <label class="fld"><span class="lbl">메모 (선택)</span><input class="inp" name="pmemo" maxlength="40" placeholder="예: 트렁크에 짐 실을 수 있어요" value="${esc(ui.form.pmemo || '')}"></label>`,
+    foot: '<button class="btn pri" data-a="postPreview">경로 확인하고 게시하기</button>',
+    tabs: 'driver', tab: 1,
+  };
+};
+V.posted = ({ id }) => {
+  const t = T(id);
+  return { body: `<div class="hero" style="margin-top:28px"><div class="icirc ic-blue">${ic('CircleCheck', 32)}</div><div class="lead c">운행을 올렸어요</div><p class="sub c">탑승 신청이 오면 알림으로 알려 드려요.</p></div><div class="card">${timeline(t)}</div><div class="card">${kv([['만나는 곳', esc(t.meet)], ['공개 좌석', `${t.seats}석`]])}</div>`, foot: '<button class="btn pri" data-a="tab" data-v="requests">신청 관리로</button><button class="btn txt" data-a="tab" data-v="dhome">홈으로</button>' };
+};
+V.requests = () => {
+  const u = me(); const trips = db.trips.filter((t) => t.driverId === u.id && ['open', 'driving'].includes(t.status)).sort((a, b) => a.dep - b.dep);
+  const html = trips.map((t) => {
+    const req = tb(t.id, ['requested']); const acc = tb(t.id, ['accepted', 'confirmed', 'boarded']); const full = left(t) <= 0;
+    return `<div class="card rq"><div class="row"><span><b class="num t-time">${hm(t.dep)}</b> <span class="tiny">${dayLbl(t.dep)}</span></span><span class="badge b-green">무료</span></div><div class="t-route">${routeTxt(t)}</div>${seatBar(t)}
+      ${req.length ? `<div class="sec0">새 신청 ${req.length}</div>${req.map((b) => { const r = U(b.riderId); return `<div class="prow">${avatar(r, 'sm')}<span class="grow"><b>${esc(r.name)}</b> <span class="star">★ ${r.rating.toFixed(1)}</span><small>${esc(b.pickup)} → ${b.drop}${r.noshow ? ` · 노쇼 ${r.noshow}회` : ''}</small>${b.msg ? `<span class="msg">“${esc(b.msg)}”</span>` : ''}</span><button class="btn xs dan" data-a="reject" data-id="${b.id}">거절</button><button class="btn xs ${full ? 'dis' : 'pri'}" data-a="accept" data-id="${b.id}" ${full ? 'disabled' : ''}>수락</button></div>`; }).join('')}${full ? '<p class="tiny">잔여 좌석이 없어 더 수락할 수 없어요</p>' : ''}` : ''}
+      ${acc.length ? `<div class="sec0">함께 가는 사람 ${acc.length}</div>${acc.map((b) => { const r = U(b.riderId); const [l, c] = BS[b.status]; return `<div class="prow">${avatar(r, 'sm')}<span class="grow"><b>${esc(r.name)}</b><small>${esc(b.pickup)} → ${b.drop}</small></span><span class="badge ${c}">${l}</span></div>`; }).join('')}` : ''}
+      ${!req.length && !acc.length ? '<p class="tiny">아직 신청이 없어요</p>' : ''}
+      <div class="row2">${t.status === 'driving' ? `<button class="btn sm pri" data-a="go" data-v="drive" data-id="${t.id}">운행 화면</button>` : `<button class="btn sm dan" data-a="cancelTrip" data-id="${t.id}">운행 취소</button><button class="btn sm pri" data-a="go" data-v="board" data-id="${t.id}">${ic('ShieldCheck', 16)}탑승 확인</button>`}</div></div>`;
+  }).join('');
+  return { hdr: hdr('신청 관리', { back: false }), body: html || empty('관리할 운행이 없어요', '운행을 올리면 탑승 신청이 여기에 모여요', '<button class="btn sm pri" data-a="tab" data-v="post">운행 등록</button>'), tabs: 'driver', tab: 2 };
+};
+V.board = ({ id }) => {
+  const t = T(id);
+  if (t.status === 'driving') return V.drive({ id });
+  const list = tb(t.id, ['accepted', 'confirmed', 'boarded', 'noshow']);
+  const boarded = list.filter((b) => b.status === 'boarded').length;
+  const tips = list.filter((b) => b.status === 'confirmed');
+  return {
+    hdr: hdr('탑승 확인'),
+    body: `<div class="card mini"><span class="t-time num">${hm(t.dep)}</span><span><b>${dayLbl(t.dep)}</b> · ${routeTxt(t)}</span></div>
+      <p class="sub">탑승자가 보여 주는 <b>4자리 탑승 코드</b>를 입력하면 탑승이 확인돼요. 확인된 사람만 운행 완료로 기록돼요.</p>
+      ${list.map((b) => {
+        const r = U(b.riderId);
+        if (b.status === 'boarded') return `<div class="card brow ok">${avatar(r, 'sm')}<span class="grow"><b>${esc(r.name)}</b><small>${esc(b.pickup)} → ${b.drop}</small></span><span class="badge b-green">${ic('Check', 12)}탑승 확인</span></div>`;
+        if (b.status === 'noshow') return `<div class="card brow">${avatar(r, 'sm')}<span class="grow"><b>${esc(r.name)}</b><small>${esc(b.pickup)} → ${b.drop}</small></span><span class="badge b-red">노쇼</span></div>`;
+        if (b.status === 'accepted') return `<div class="card brow">${avatar(r, 'sm')}<span class="grow"><b>${esc(r.name)}</b><small>아직 결제 전이에요</small></span><span class="badge b-blue">결제 대기</span></div>`;
+        return `<div class="card brow">${avatar(r, 'sm')}<span class="grow"><b>${esc(r.name)}</b><small>${esc(b.pickup)} → ${b.drop}</small></span><input class="codein num" name="code_${b.id}" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="${esc(r.name)} 탑승 코드" value="${esc(ui.form['code_' + b.id] || '')}"><button class="btn xs pri" data-a="checkCode" data-id="${b.id}">확인</button><button class="ns" data-a="noshow" data-id="${b.id}">노쇼</button></div>`;
+      }).join('') || empty('확정된 탑승자가 없어요', '신청 관리에서 먼저 수락해 주세요')}
+      ${tips.length ? `<div class="info">${ic('Info', 16)}<span>시연 팁 · 탑승자 화면의 코드: ${tips.map((b) => `${esc(U(b.riderId).name)} <b class="num">${b.code}</b>`).join(' · ')}</span></div>` : ''}`,
+    foot: `<button class="btn pri" data-a="startTrip" data-id="${t.id}" ${boarded ? '' : 'disabled'}>${ic('Navigation', 18)}운행 시작 · ${boarded}명 탑승</button>`,
+  };
+};
+V.drive = ({ id }) => {
+  const t = T(id); const riders = tb(t.id, ['boarded', 'completed']);
+  const need = t.stops.filter((s) => riders.some((b) => b.drop === s));
+  const next = need.find((s) => !t.reached.includes(s));
+  return {
+    hdr: hdr('운행 중'),
+    body: `${modeBanner(t)}
+      <div class="card"><div class="tl" style="margin-top:2px"><div class="it"><span class="dot on"></span><div><div class="nm">학교 · ${esc(t.meet)}</div><div class="ds">${hm(t.dep)} 출발 · ${riders.length}명 탑승</div></div></div>
+      ${t.stops.map((s) => { const drops = riders.filter((b) => b.drop === s); const skip = !drops.length; const done = t.reached.includes(s); const isNext = s === next;
+        return `<div class="it${skip ? ' gray' : ''}"><span class="dot ${done ? 'on' : isNext ? 'ring' : skip ? 'off' : ''}"></span><div><div class="nm">${s} ${isNext ? '<span class="badge b-blue">다음 정차</span>' : done ? '<span class="badge b-green">도착</span>' : ''}</div><div class="ds">${skip ? '정차 없음 · 내리는 탑승자 없음' : drops.map((b) => `${esc(U(b.riderId).name)} 하차${b.status === 'completed' ? ' ✓' : ''}`).join(' · ')}</div></div></div>`; }).join('')}</div></div>
+      <div class="info">${ic('Info', 16)}<span>역에 도착해 [도착]을 누르면 그 역에서 내리는 탑승자의 운행이 완료돼요. 실시간 위치는 쓰지 않아요.</span></div>`,
+    foot: next ? `<button class="btn pri" data-a="arrive" data-id="${t.id}">${ic('MapPin', 18)}${next} 도착</button>` : `<button class="btn pri" data-a="finish" data-id="${t.id}">운행 마치기</button>`,
+  };
+};
+V.wallet = () => {
+  const u = me(); const tab = ui.wtab; const drvTabs = isDrv();
+  const L = db.ledger.filter((l) => l.userId === u.id).slice(0, 40);
+  const vols = db.vols.filter((v) => v.userId === u.id).sort((a, b) => b.at - a.at);
+  const seg = `<div class="seg">${[['point', '봉사 점수'], ['vol', '봉사시간']].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-a="wtab" data-k="${k}">${l}</button>`).join('')}</div>`;
+  let body;
+  if (tab === 'vol') {
+    body = `<div class="vcard"><span class="pl">인정된 봉사시간</span><span class="pv num">${mins(volMin(u.id, 'approved'))}</span><span class="pn">승인 대기 ${mins(volMin(u.id, 'pending'))} · ${pts(VOL_RATE)} = 1시간</span></div>
+      <button class="card cta" data-a="volEx">${ic('HandHeart', 22)}<span><b>봉사 점수로 봉사시간 신청</b><small>보유 ${pts(u.points)} · ${pts(VOL_RATE)} = 1시간</small></span>${ic('ChevronRight', 18)}</button>
+      <div class="sec">봉사시간 신청 기록</div><div class="card list">${vols.map((v) => `<div class="lrow"><span><b>${ymd(v.at)} · ${nf(v.pts || VOL_RATE)}점 신청</b><small>${v.status === 'pending' ? '학생처 확인 중' : v.status === 'approved' ? '승인 완료' : '반려 · 점수 돌려받음'}</small></span><span class="badge ${v.status === 'approved' ? 'b-green' : v.status === 'pending' ? 'b-amber' : 'b-red'}">${mins(v.min)}</span></div>`).join('') || `<p class="tiny" style="padding:12px 0">아직 신청한 봉사시간이 없어요. 운전해서 봉사 점수 ${pts(VOL_RATE)}를 모으면 1시간을 신청할 수 있어요.</p>`}</div>
+      <button class="btn out" data-a="go" data-v="cert">${ic('Award', 18)}봉사활동 확인서 보기</button>
+      <p class="tiny">운행 횟수가 아니라 태워 준 거리(봉사 점수)로 봉사시간을 정해요. 학생처가 운행 기록을 확인한 뒤 인정되고, 실제 인정 기준은 학교 규정을 따릅니다.</p>`;
+  } else if (tab === 'shop') {
+    body = `<div class="sec">봉사시간</div><div class="card xrow"><span class="xic vx">${ic('HandHeart', 22)}</span><span class="grow"><b>봉사시간 1시간</b><small>가입·운전 포인트로 바꿔요 (충전 포인트 제외) · 학교발전기금 기부</small></span><button class="btn xs ${volAvail(u) >= VOL_RATE ? 'vol' : 'dis'}" data-a="volEx" ${volAvail(u) >= VOL_RATE ? '' : 'disabled'}>${nf(VOL_RATE)}P</button></div>
+      <div class="sec">교내 제휴처 교환권</div>${EXCHANGE.map((x) => `<div class="card xrow"><span class="xic">${ic(x.icon, 22)}</span><span class="grow"><b>${x.name}</b><small>${x.where}</small></span><button class="btn xs ${u.points >= x.cost ? 'pri' : 'dis'}" data-a="exchange" data-k="${x.id}" ${u.points >= x.cost ? '' : 'disabled'}>${nf(x.cost)}P</button></div>`).join('')}
+      ${u.coupons.length ? `<div class="sec">내 교환권</div>${u.coupons.map((c) => `<div class="card coupon"><span><b>${esc(c.name)}</b><small>${ymd(c.at)} 교환 · 매장에서 코드를 보여 주세요</small></span><span class="num code">${esc(c.code)}</span></div>`).join('')}` : ''}
+      <p class="tiny">교환처는 시연용 예시예요. 포인트는 현금으로 바꿀 수 없어요.</p>`;
+  } else {
+    body = `<div class="pcard static"><span><span class="pl">봉사 점수</span><span class="pv num">${nf(u.points)}<small>점</small></span><span class="pn">운전한 거리만큼 쌓여요 · ${pts(VOL_RATE)}마다 봉사시간 1시간 신청</span></span></div>
+      <button class="btn pri" data-a="wtab" data-k="vol">${ic('HandHeart', 18)}봉사시간 신청하러 가기</button>
+      <div class="sec">점수 내역</div><div class="card list">${L.map((l) => `<div class="lrow"><span><b>${esc(l.memo)}</b><small>${ymd(l.at)} ${hm(l.at)}</small></span><span class="amt ${l.amount >= 0 ? 'plus' : 'minus'} num">${l.amount >= 0 ? '+' : ''}${nf(l.amount)}점</span></div>`).join('') || '<p class="tiny" style="padding:12px 0">내역이 없어요</p>'}</div>`;
+  }
+  return { hdr: hdr('봉사 점수 · 봉사시간', drvTabs ? { back: false } : {}), body: seg + body, tabs: drvTabs ? 'driver' : null, tab: 3 };
+};
+// 포인트 충전 (시연 결제: 카드 번호를 받지 않고, 실제 결제도 일어나지 않아요)
+const CHARGE_AMTS = [5000, 10000, 20000, 30000];
+V.charge = (p) => {
+  const u = me();
+  if (!ui.charge) { const need = p.need ? Math.ceil(p.need / 1000) * 1000 : 0; ui.charge = { amt: need || 10000, need, short: p.need || 0, method: 'card', agree: false, stage: 'form' }; }
+  const c = ui.charge;
+  const amts = [...new Set([...(c.need ? [c.need] : []), ...CHARGE_AMTS])].sort((a, b) => a - b);
+  const opt = (k, icon, t, d) => `<button class="opt${c.method === k ? ' on' : ''}" data-a="cmethod" data-k="${k}">${ic(icon, 22)}<b>${t}</b><small>${d}</small></button>`;
+  if (c.stage === 'paying') return { hdr: hdr('포인트 충전', { back: false }), body: `<div class="upload busy" style="margin-top:40px">${ic('CreditCard', 30)}<b>카드로 결제하는 중…</b><small>시연이라 실제 결제는 일어나지 않아요</small></div>` };
+  if (c.stage === 'vbank') return {
+    hdr: hdr('포인트 충전'),
+    body: `<div class="hero"><div class="icirc ic-blue">${ic('Landmark', 30)}</div><div class="lead c">가상계좌로 입금해 주세요</div><p class="sub c">시연이라 실제로 입금하지 않아도 돼요.<br>‘입금 완료’를 누르면 바로 충전돼요.</p></div>
+      <div class="card">${kv([['은행', '시연은행'], ['계좌번호', `<b class="num">${c.acct}</b>`], ['예금주', '삼육대 카풀'], ['입금할 금액', `<b>${nf(c.amt)}원</b>`], ['입금 기한', `${hm(c.due)}까지`]])}</div>
+      <p class="tiny">입금 금액이 다르면 충전되지 않아요. 기한이 지나면 가상계좌는 사라져요.</p>`,
+    foot: `<button class="btn pri" data-a="cdeposit">입금 완료 (시연)</button><button class="btn txt" data-a="ccancel">다른 방법으로 결제</button>`,
+  };
+  if (c.stage === 'done') return {
+    hdr: hdr('포인트 충전', { back: false }),
+    body: `<div class="hero"><div class="icirc ic-green">${ic('CircleCheck', 30)}</div><div class="lead c">${pts(c.amt)} 충전했어요</div><p class="sub c">보유 포인트 <b>${pts(u.points)}</b></p></div>
+      <div class="card">${kv([['결제 수단', c.method === 'card' ? '시연용 카드 ****-1234' : '계좌이체 · 시연은행'], ['결제 금액', `${nf(c.amt)}원`], ['충전 포인트', pts(c.amt)], ['승인 번호', `<span class="num">${c.appr}</span>`], ['결제 일시', when(c.at)]])}</div>
+      <p class="tiny c">시연용 영수증이에요. 실제 결제는 일어나지 않았어요.</p>`,
+    foot: `<button class="btn pri" data-a="cdone">${c.need ? '결제하러 가기' : '확인'}</button>`,
+  };
+  return {
+    hdr: hdr('포인트 충전'),
+    body: `<div class="pcard static"><span><span class="pl">보유 포인트</span><span class="pv num">${nf(u.points)}<small>P</small></span><span class="pn">${c.short ? `이번 결제에 ${pts(c.short)}가 부족해요` : '충전한 포인트는 카풀 요금과 교환권에 써요'}</span></span></div>
+      <div class="sec">충전할 금액</div>
+      <div class="chips">${amts.map((a) => `<button class="chip${c.amt === a ? ' on' : ''}" data-a="camt" data-k="${a}"><b class="num">${nf(a)}</b><span class="fare">P</span></button>`).join('')}</div>
+      <p class="tiny">1P = 1원 · 수수료 없음 · 충전하면 <b>${pts(u.points + c.amt)}</b></p>
+      <div class="sec">결제 수단</div>
+      <div class="two">${opt('card', 'CreditCard', '신용·체크카드', '등록된 시연 카드로<br>바로 결제')}${opt('bank', 'Landmark', '계좌이체', '가상계좌에 입금하면<br>충전돼요')}</div>
+      ${c.method === 'card' ? `<div class="card xrow"><span class="xic">${ic('CreditCard', 22)}</span><span class="grow"><b>시연용 카드 ****-1234</b><small>일시불 · 카드 번호는 입력하지 않아요</small></span><span class="badge b-gray">시연</span></div>` : `<div class="info">${ic('Info', 16)}<span>결제하면 시연용 가상계좌가 나와요. 실제로 입금하지 않아도 돼요.</span></div>`}
+      <button class="agree${c.agree ? ' on' : ''}" data-a="cagree">${ic(c.agree ? 'CircleCheck' : 'Check', 20)}<span>충전 금액과 결제 수단을 확인했어요 (시연이라 실제 결제는 없어요)</span></button>
+      <p class="tiny">충전한 포인트는 카풀 요금과 교환권에 쓸 수 있고, 봉사시간으로는 바꿀 수 없어요.</p>`,
+    foot: `<button class="btn pri" data-a="cpay" ${c.agree ? '' : 'disabled'}>${nf(c.amt)}원 ${c.method === 'card' ? '결제하기' : '가상계좌 받기'}</button>`,
+  };
+};
+V.cert = () => {
+  const u = me(); const ok = db.vols.filter((v) => v.userId === u.id && v.status === 'approved').sort((a, b) => a.at - b.at);
+  const total = ok.reduce((s, v) => s + v.min, 0);
+  return {
+    hdr: hdr('봉사활동 확인서'),
+    body: ok.length ? `<div class="cert"><h2>봉사활동 확인서</h2><dl class="ck"><dt>이름</dt><dd>${esc(u.name)}</dd><dt>소속</dt><dd>${esc(u.dept)}</dd><dt>활동 내용</dt><dd>삼육대 카풀 운전 봉사 (교내 구성원 이동 지원)</dd><dt>운행 기록</dt><dd>${u.trips}회 운행</dd><dt>인정 기간</dt><dd>${ymd(ok[0].at)} ~ ${ymd(ok[ok.length - 1].at)}</dd><dt>인정 시간</dt><dd><b>${mins(total)}</b> (봉사 점수 ${pts(ok.reduce((s, v) => s + (v.pts || VOL_RATE), 0))})</dd></dl>
+      <table><tbody>${ok.map((v) => `<tr><td>${ymd(v.at)} · 봉사 점수 ${nf(v.pts || VOL_RATE)}점 신청</td><td>${mins(v.min)}</td></tr>`).join('')}</tbody></table>
+      <p>위 사람은 카풀 운전으로 같은 학교 구성원의 이동을<br>무료로 도운 봉사활동에 참여하였음을 확인합니다.</p>
+      <div class="seal"><span>삼육대학교 학생처</span><i>확인</i></div></div><p class="tiny c">시연용 화면이에요. 실제 봉사시간 인정은 학교 규정과 승인 절차를 따릅니다.</p>`
+      : empty('아직 승인된 봉사시간이 없어요', `봉사 점수로 봉사시간을 신청하면 학생처 승인 후 확인서가 만들어져요 (대기 ${mins(volMin(u.id, 'pending'))})`),
+  };
+};
+
+// ================================================================ admin (PC)
+function adminView() {
+  const tab = ui.atab;
+  const volsP = db.vols.filter((v) => v.status === 'pending');
+  const disp = db.bookings.filter((b) => b.dispute && b.dispute.status === 'open');
+  const today = db.trips.filter((t) => dayLbl(t.dep) === '오늘' && t.status !== 'canceled');
+  const held = db.bookings.filter((b) => ['confirmed', 'boarded'].includes(b.status)).reduce((s, b) => s + b.fare, 0);
+  const kpi = [['오늘 운행', `${today.length}건`, 0], ['수락 대기 신청', `${db.bookings.filter((b) => b.status === 'requested').length}건`, 0], ['예약 확정', `${db.bookings.filter((b) => ['confirmed', 'boarded'].includes(b.status)).length}건`, 0], ['완료된 탑승', `${db.bookings.filter((b) => b.status === 'completed').length}명`, 0], ['등록 운전자', `${db.users.filter((u) => u.roles.includes('driver')).length}명`, 0], ['노쇼 기록 회원', `${db.users.filter((u) => u.noshow > 0).length}명`, db.users.some((u) => u.noshow >= NOSHOW_LIMIT)]];
+  const tripLbl = (t) => (t ? `${ymd(t.dep)} ${hm(t.dep)} · 학교 → ${t.dest}` : '-');
+  let body = '';
+  if (tab === 'vol') {
+    const all = [...db.vols].sort((a, b) => (a.status === 'pending' ? -1 : 1) - (b.status === 'pending' ? -1 : 1) || b.at - a.at);
+    body = `<h3>봉사시간 신청 승인</h3><p class="tiny">운전해서 모은 봉사 점수로 신청한 봉사시간이에요. ${pts(VOL_RATE)} = 1시간 · 반려하면 점수를 돌려줘요.</p>
+      <table class="tbl stack"><thead><tr><th>신청</th><th>신청자</th><th>사용 점수</th><th>운행 기록</th><th>시간</th><th></th></tr></thead><tbody>${all.map((v) => { const d = U(v.userId); return `<tr class="${v.status === 'pending' ? '' : 'done'}"><td>${ago(v.at)}</td><td><b>${esc(d.name)}</b><small>${esc(d.dept)}</small></td><td>${pts(v.pts || VOL_RATE)}</td><td>${d.trips}회 운행<small>누적 점수 ${pts(earnedOf(d.id))}</small></td><td>${mins(v.min)}</td><td><div class="acts">${v.status === 'pending' ? `<button class="btn out" data-a="volNo" data-id="${v.id}">반려</button><button class="btn pri" data-a="volOk" data-id="${v.id}">승인</button>` : `<span class="badge ${v.status === 'approved' ? 'b-green' : 'b-red'}">${v.status === 'approved' ? '승인' : '반려'}</span>`}</div></td></tr>`; }).join('')}</tbody></table>`;
+  } else if (tab === 'disp') {
+    const all = db.bookings.filter((b) => b.dispute).sort((a, b) => b.dispute.at - a.dispute.at);
+    body = `<h3>이의 제기</h3><p class="tiny">인정하면 그 탑승자 몫의 봉사 점수를 운전자에게서 회수해요.</p>
+      ${all.length ? `<table class="tbl stack"><thead><tr><th>접수</th><th>탑승자 → 운전자</th><th>운행</th><th>사유</th><th>점수</th><th></th></tr></thead><tbody>${all.map((b) => { const t = T(b.tripId); return `<tr class="${b.dispute.status === 'open' ? '' : 'done'}"><td>${ago(b.dispute.at)}</td><td><b>${esc(U(b.riderId).name)}</b><small>→ ${esc(U(t.driverId).name)}</small></td><td>${tripLbl(t)}<small>하차 ${b.drop}</small></td><td>${esc(b.dispute.reason)}${b.dispute.text ? `<small>${esc(b.dispute.text)}</small>` : ''}</td><td>${pts(b.fare)}</td><td><div class="acts">${b.dispute.status === 'open' ? `<button class="btn out" data-a="dispKeep" data-id="${b.id}">유지</button><button class="btn pri" data-a="dispRefund" data-id="${b.id}">인정</button>` : `<span class="badge ${b.dispute.status === 'refunded' ? 'b-blue' : 'b-gray'}">${b.dispute.status === 'refunded' ? '인정' : '유지'}</span>`}</div></td></tr>`; }).join('')}</tbody></table>` : empty('접수된 이의 제기가 없어요')}`;
+  } else if (tab === 'charge') {
+    const all = [...(db.charges || [])].sort((a, b) => b.at - a.at); const sum = all.reduce((s, c) => s + c.amt, 0);
+    body = `<h3>포인트 충전 내역</h3><p class="tiny">누적 충전 ${pts(sum)} · ${all.length}건 · 시연 결제라 실제 돈은 오가지 않아요.</p>${all.length ? `<table class="tbl stack"><thead><tr><th>일시</th><th>회원</th><th>결제 수단</th><th>금액</th></tr></thead><tbody>${all.map((c) => { const m = U(c.userId); return `<tr><td>${when(c.at)}</td><td><b>${esc(m ? m.name : '-')}</b><small>${esc(m ? m.dept : '')}</small></td><td>${c.method === 'card' ? '카드' : '계좌이체'}</td><td>${pts(c.amt)}</td></tr>`; }).join('')}</tbody></table>` : empty('아직 충전 내역이 없어요')}`;
+  } else if (tab === 'trips') {
+    const all = [...db.trips].sort((a, b) => b.dep - a.dep);
+    const S = { open: ['모집 중', 'b-green'], driving: ['운행 중', 'b-navy'], done: ['완료', 'b-gray'], canceled: ['취소', 'b-red'] };
+    body = `<h3>운행 현황</h3><table class="tbl stack"><thead><tr><th>출발</th><th>운전자</th><th>경로</th><th>좌석</th><th>상태</th></tr></thead><tbody>${all.map((t) => `<tr><td>${when(t.dep)}</td><td><b>${esc(U(t.driverId).name)}</b></td><td>${routeTxt(t)}</td><td>${tb(t.id, HOLD).length}/${t.seats}</td><td><span class="badge ${S[t.status][1]}">${S[t.status][0]}</span></td></tr>`).join('')}</tbody></table>`;
+  } else {
+    body = `<h3>회원 · 노쇼</h3><p class="tiny">노쇼 ${NOSHOW_LIMIT}회부터 2주 동안 신청이 제한돼요.</p><table class="tbl stack"><thead><tr><th>닉네임</th><th>구분</th><th>평점</th><th>노쇼</th></tr></thead><tbody>${db.users.filter((u) => u.type !== 'admin').map((u) => `<tr><td><b>${esc(u.name)}</b><small>${esc(u.email)}</small></td><td>${u.type === 'staff' ? '교직원' : '재학생'} · ${u.roles.includes('driver') ? '운전자' : '탑승자'}</td><td>★ ${u.rating.toFixed(1)}</td><td>${u.noshow ? `<span class="badge ${u.noshow >= NOSHOW_LIMIT ? 'b-red' : 'b-amber'}">${u.noshow}회</span>` : '0'}</td></tr>`).join('')}</tbody></table>`;
+  }
+  return `<div class="adm"><header class="adm-h"><div class="adm-brand"><span class="appic">${ic('CarFront', 18, 2.2)}</span><span class="logo-s">삼육대 카풀</span><span class="badge b-navy">관리자 · PC</span></div><span class="adm-who">학생처 · 시연 데이터</span></header>
+    <h1 style="font-family:var(--f-title);font-size:26px;letter-spacing:-.6px;margin:-4px 0 14px">운영 현황</h1>
+    <section class="kpis">${kpi.map(([l, v, hot]) => `<div class="kpi${hot ? ' hot' : ''}"><span>${l}</span><b>${v}</b></div>`).join('')}</section>
+    <nav class="adm-tabs">${[['trips', '운행 현황', 0], ['users', '회원 · 노쇼', 0]].map(([k, l, n]) => `<button class="${tab === k ? 'on' : ''}" data-a="atab" data-k="${k}">${l}${n ? `<i>${n}</i>` : ''}</button>`).join('')}</nav>
+    <section class="adm-body">${body}</section></div>`;
+}
+
+// ================================================================ sheets
+function sheetHtml() {
+  const s = ui.sheet; let inner = '';
+  if (s.type === 'demo') {
+    inner = `<div class="sh-t">데모 계정으로 둘러보기</div><p class="sub">미리 만들어 둔 계정이에요. 언제든 데모 패널에서 바꿀 수 있어요.</p>${demoAccounts().map((u) => `<button class="dacct" data-a="login" data-id="${u.id}">${avatar(u)}<span class="grow"><b>${esc(u.name)}</b><small>${roleLbl(u)} · ${esc(u.dept)}</small></span>${ic('ChevronRight', 18)}</button>`).join('')}`;
+  } else if (s.type === 'confirm') {
+    inner = `<div class="sh-t">${s.title}</div><p class="sub">${s.msg}</p><div class="row2"><button class="btn out" data-a="closeSheet">닫기</button><button class="btn ${s.danger ? 'danger' : 'pri'}" data-a="${s.a}" data-id="${s.id || ''}">${s.ok || '확인'}</button></div>`;
+  } else if (s.type === 'route') {
+    const f = ui.post; const t = { stops: ROUTE(f.dest), mode: f.mode, meet: f.meet, dep: s.dep };
+    inner = `<div class="sh-t">경로가 자동으로 정해졌어요</div><p class="sub">${ROUTE(f.dest).length > 1 ? '석계·태릉입구 방면은 중간역을 거쳐요. 내리는 사람이 없는 역은 운행 중 자동으로 건너뛰어요.' : '이 노선은 한 역에만 정차해요.'}</p><div class="card">${timeline(t)}</div>${kv([['공개 좌석', `${f.seats}석`], ['요금', '무료']])}<button class="btn pri" data-a="postTrip">게시하기</button>`;
+  }
+  return `<div class="dim" data-a="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${inner}</div>`;
+}
+const roleLbl = (u) => (u.type === 'admin' ? '관리자' : u.type === 'staff' ? '교직원 · 운전자' : u.roles.includes('driver') ? '재학생 · 운전자' : '재학생 · 탑승자');
+const demoAccounts = () => { const base = ['u1', 'u2', 'u3', 'admin'].map(U); const extra = db.users.filter((u) => u.created); return [...base, ...extra]; };
+
+// ================================================================ actions
+const A = {};
+A.back = () => back();
+A.go = (d) => go(d.v, d.id ? { id: d.id } : {});
+A.tab = (d) => root(d.v);
+A.closeSheet = () => { ui.sheet = null; render(); };
+A.demoSheet = () => { ui.sheet = { type: 'demo' }; render(); };
+A.login = (d) => { login(d.id); toast(`${U(d.id).name} 계정으로 바꿨어요`); };
+A.logout = () => { db.session.userId = null; nav = [{ v: 'landing', p: {} }]; ui.sheet = null; render(true); };
+A.reset = () => { const keep = { ...db.session }; ui.sheet = null; seed(); if (keep.userId && U(keep.userId)) db.session = keep; save(); Object.assign(ui, { form: {}, apply: null, post: null, reg: null, rate: null, disp: null }); nav = [{ v: homeV(), p: {} }]; render(true); toast('시연 데이터를 처음 상태로 되돌렸어요'); };
+A.startAuth = () => { ui.auth = { step: 1, type: 'student' }; ui.form.email = ''; ui.form.code = ''; go('auth'); };
+A.authEdit = () => { ui.auth = { step: 1, type: ui.auth?.type || 'student' }; render(); };
+A.authType = (d) => { ui.auth.type = d.k; ui.auth.err = null; render(); };
+A.sendCode = () => {
+  const email = (ui.form.email || '').trim().toLowerCase();
+  const type = ui.auth.type || 'student'; const dom = type === 'staff' ? '@syu.ac.kr' : '@syuin.ac.kr';
+  if (!/^[a-z0-9._-]+@(syuin|syu)\.ac\.kr$/.test(email)) { ui.auth.err = '학교 메일(@syuin.ac.kr 또는 @syu.ac.kr)만 인증할 수 있어요'; render(); return; }
+  if (!email.endsWith(dom)) { ui.auth.err = type === 'staff' ? '교직원은 @syu.ac.kr 메일로 인증해요. 재학생이면 위에서 ‘재학생’을 골라 주세요' : '재학생은 @syuin.ac.kr 메일로 인증해요. 교직원이면 위에서 ‘교직원’을 골라 주세요'; render(); return; }
+  ui.auth = { step: 2, type, email, code: String(100000 + Math.floor(Math.random() * 900000)) }; ui.form.code = ''; render(); toast('인증 코드를 보냈어요 (시연)');
+};
+A.verify = () => {
+  if ((ui.form.code || '').trim() !== ui.auth.code) { ui.auth.err = '인증 코드가 맞지 않아요'; render(); return; }
+  const ex = db.users.find((u) => u.email === ui.auth.email);
+  if (ex) { login(ex.id); toast(`다시 오셨네요, ${ex.name}님`); return; }
+  ui.role = null; ui.form.nick = ''; ui.auth.err = null; go('role');
+};
+A.pickRole = (d) => { ui.role = d.k; render(); };
+A.signup = () => {
+  const nick = (ui.form.nick || '').trim();
+  if (nick.length < 2) { toast('닉네임을 2자 이상 적어 주세요'); return; }
+  if (db.users.some((u) => u.name === nick)) { toast('이미 쓰는 닉네임이에요'); return; }
+  const staff = (ui.auth.type || (ui.auth.email.endsWith('@syu.ac.kr') ? 'staff' : 'student')) === 'staff';
+  const u = { id: 'n' + uid(), name: nick, email: ui.auth.email, type: staff ? 'staff' : 'student', dept: staff ? '교직원' : '재학생', roles: ui.role === 'driver' ? ['rider', 'driver'] : ['rider'], points: 0, rating: 5, ratingN: 0, trips: 0, noshow: 0, coupons: [], created: true };
+  db.users.push(u);
+  note(u.id, '가입을 환영해요! 탑승은 무료예요', null);
+  const asDriver = ui.role === 'driver';
+  login(u.id, asDriver ? 'driver' : 'rider');
+  if (asDriver) go('vreg');
+  toast('가입을 환영해요! 탑승은 무료예요');
+};
+A.notice = (d) => { const n = db.notices.find((x) => x.id === d.id); n.read = true; if (n.to) { if (['wallet', 'requests', 'dhome', 'rhome', 'myres', 'history'].includes(n.to.v) && !n.to.p) root(n.to.v); else go(n.to.v, n.to.p || {}); } else render(); };
+A.mode = (d) => { db.session.mode = d.k; root(homeV()); toast(d.k === 'driver' ? '운전자 모드예요' : '탑승자 모드예요'); };
+A.csSend = () => { if (!(ui.form.csq || '').trim()) { toast('문의 내용을 적어 주세요'); return; } ui.form.csq = ''; render(); toast('문의를 남겼어요. 학생처가 확인 후 알림으로 답해요'); };
+// 탑승자
+A.quick = (d) => { ui.search.dest = d.s; root('search'); };
+A.sday = (d) => { ui.search.day = d.k; render(); };
+A.sdest = (d) => { ui.search.dest = d.s; render(); };
+A.apick = (d) => { ui.apply.pickup = d.s; render(); };
+A.adrop = (d) => { ui.apply.drop = d.s; render(); };
+A.aagree = () => { ui.apply.agree = !ui.apply.agree; render(); };
+A.apply = () => {
+  const a = ui.apply; const t = T(a.id); const u = me();
+  if (u.noshow >= NOSHOW_LIMIT) { toast(`노쇼 ${NOSHOW_LIMIT}회 누적으로 2주 동안 신청할 수 없어요`); return; }
+  if (!tripOpen(t)) { toast('방금 마감됐어요'); back(); return; }
+  if (db.bookings.some((b) => b.tripId === t.id && b.riderId === u.id && LIVE.includes(b.status))) { toast('이미 신청한 카풀이에요'); return; }
+  const b = { id: 'b' + uid(), tripId: t.id, riderId: u.id, pickup: a.pickup, drop: a.drop, fare: fareOf(t, a.drop), mode: t.mode, status: 'requested', code: null, msg: (ui.form.amsg || '').trim(), at: Date.now(), rated: false, dispute: null };
+  db.bookings.push(b);
+  note(t.driverId, `${u.name}님이 ${when(t.dep)} ${t.dest}행 카풀에 탑승을 신청했어요`, { v: 'requests' });
+  ui.apply = null; ui.form.amsg = '';
+  swap('booking', { id: b.id });
+  toast('신청했어요! 운전자가 수락하면 알려 드려요');
+};
+A.pay = (d) => {
+  const b = B(d.id); const u = me(); const t = T(b.tripId);
+  if (u.points < b.fare) { swap('result', { k: 'nopoint', need: b.fare - u.points }); return; }
+  addL(u.id, -b.fare, `카풀 이용 · ${t.dest}행 ${hm(t.dep)} (정산대기)`, 'pay');
+  const fromCash = Math.min(u.cash || 0, b.fare); u.cash = (u.cash || 0) - fromCash; b.cashUsed = fromCash;
+  b.status = 'confirmed'; b.code = code4(); b.paidAt = Date.now();
+  note(t.driverId, `${u.name}님이 결제를 마쳐 예약이 확정됐어요 (${b.drop} 하차)`, { v: 'requests' });
+  swap('booking', { id: b.id }); toast('결제 완료! 탑승 코드가 나왔어요');
+};
+A.cancelB = (d) => { ui.sheet = { type: 'confirm', title: '예약을 취소할까요?', msg: !FREE && B(d.id).status === 'confirmed' && B(d.id).fare ? `결제한 ${pts(B(d.id).fare)}는 바로 돌려드려요.` : '신청이 취소되고 운전자에게 알려져요.', a: 'cancelBDo', id: d.id, ok: '취소하기', danger: true }; render(); };
+A.cancelBDo = (d) => {
+  const b = B(d.id); const t = T(b.tripId); let refund = 0;
+  if (!FREE && b.status === 'confirmed' && b.fare) { refund = b.fare; addL(b.riderId, refund, '예약 취소 환불', 'refund'); b.refunded = refund; backCash(b); }
+  b.status = 'canceled';
+  note(t.driverId, `${U(b.riderId).name}님이 ${when(t.dep)} ${t.dest}행 예약을 취소했어요`, { v: 'requests' });
+  ui.sheet = null; nav = [{ v: 'myres', p: {} }, { v: 'result', p: { k: 'canceled', refund } }]; render(true);
+};
+A.rgood = (d) => { ui.rate.good = d.k === '1'; ui.rate.tags = []; render(); };
+A.rtag = (d) => { const r = ui.rate; r.tags = r.tags.includes(d.s) ? r.tags.filter((x) => x !== d.s) : [...r.tags, d.s]; render(); };
+A.rate = () => {
+  const b = B(ui.rate.id); const d = U(T(b.tripId).driverId); const score = ui.rate.good ? 5 : 3;
+  d.rating = (d.rating * d.ratingN + score) / (d.ratingN + 1); d.ratingN += 1; b.rated = true;
+  note(d.id, `${ui.rate.good ? '좋은' : '아쉬운'} 평가가 도착했어요${ui.rate.tags.length ? ` · ${ui.rate.tags[0]}` : ''}`);
+  ui.rate = null; back(); toast('평가를 남겼어요. 고마워요!');
+};
+A.dreason = (d) => { ui.disp.reason = d.s; render(); };
+A.dispute = () => {
+  const b = B(ui.disp.id);
+  b.dispute = { reason: ui.disp.reason, text: (ui.form.dtext || '').trim(), at: Date.now(), status: 'open' };
+  note('admin', `이의 제기 접수 · ${U(b.riderId).name}`); note(T(b.tripId).driverId, `${U(b.riderId).name}님이 ${ymd(T(b.tripId).dep)} 운행에 이의를 제기했어요. 학생처가 확인 중이에요`);
+  ui.disp = null; ui.form.dtext = ''; swap('result', { k: 'dispute' });
+};
+// 운전자
+A.ocr = () => {
+  const r = ui.reg; if (!r || r.scanning) return; r.scanning = true; render();
+  setTimeout(() => {
+    let pick; do { pick = VEHICLES[Math.floor(Math.random() * VEHICLES.length)]; } while (pick[0] === r.prev);
+    const [model, cls, kind] = pick; const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    const plate = `${10 + Math.floor(Math.random() * 89)}${'가나다라마거너더러머'[Math.floor(Math.random() * 10)]} ${1000 + Math.floor(Math.random() * 9000)}`;
+    Object.assign(r, { scanning: false, stage: 'review', draft: { plate, model, cls, color, kind, seats: kind === 'suv' ? 5 : 3 } });
+    if (cur().v === 'vreg') render();
+  }, 1200);
+};
+// 시연용 면허증 · 보험증권 인식 (실제 서비스에서는 OCR + 기관 조회)
+const INSURERS = ['삼성화재', '현대해상', 'DB손해보험', 'KB손해보험', '메리츠화재', '한화손해보험'];
+const pick1 = (a) => a[Math.floor(Math.random() * a.length)];
+const dotDate = (d) => `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
+A.docScan = (d) => {
+  const r = ui.reg; if (!r || r.scanDoc) return; r.scanDoc = d.k; render();
+  setTimeout(() => {
+    const now = new Date();
+    if (d.k === 'lic') r.lic = { kind: pick1(['1종 보통', '2종 보통']), no: `${pick1(['11', '12', '13', '28'])}-${pad(Math.floor(Math.random() * 25))}-******-${pad(Math.floor(Math.random() * 100))}`, until: dotDate(new Date(now.getFullYear() + 2 + Math.floor(Math.random() * 7), 1 + Math.floor(Math.random() * 12), 0)) };
+    else { const from = new Date(now.getTime() - Math.floor(Math.random() * 300) * 864e5); const to = new Date(from); to.setFullYear(to.getFullYear() + 1); r.ins = { co: pick1(INSURERS), from: dotDate(from), until: dotDate(to), scope: pick1(['본인 한정', '부부 한정']), plate: r.draft.plate }; }
+    r.scanDoc = null; if (cur().v === 'vreg') render();
+  }, 900);
+};
+A.regAgain = () => { const prev = ui.reg?.draft?.model; ui.reg = { stage: 'upload', lic: null, ins: null, scanDoc: null, scanning: false, draft: null, prev }; A.ocr(); };
+A.regSubmit = () => {
+  const u = me(); const r = ui.reg; if (!r?.lic || !r?.ins) return; u.vehicle = { ...r.draft, lic: r.lic, ins: r.ins, ok: true };
+  if (!u.roles.includes('driver')) u.roles.push('driver');
+  db.session.mode = 'driver'; ui.reg = null; ui.post = null;
+  root('dhome'); toast('차량·면허·보험 등록 완료 · 시연에서는 학생처 확인을 바로 통과해요');
+};
+A.pday = (d) => { ui.post.day = +d.k; render(); };
+A.pdest = (d) => { ui.post.dest = d.s; render(); };
+A.pmeet = (d) => { ui.post.meet = d.s; render(); };
+A.pmode = (d) => { ui.post.mode = d.k; render(); };
+A.pseat = (d) => { const max = me().vehicle.seats; ui.post.seats = Math.max(1, Math.min(max, ui.post.seats + +d.k)); render(); };
+A.postPreview = () => {
+  const f = ui.post; const [h, m] = (ui.form.ptime || f.time).split(':').map(Number);
+  const dt = new Date(); dt.setDate(dt.getDate() + f.day); dt.setHours(h || 0, m || 0, 0, 0);
+  if (dt.getTime() < Date.now() + 10 * 60e3) { toast('출발 시각은 지금부터 10분 뒤 이후로 골라 주세요'); return; }
+  f.time = ui.form.ptime || f.time; ui.sheet = { type: 'route', dep: dt.getTime() }; render();
+};
+A.postTrip = () => {
+  const f = ui.post; const u = me();
+  const t = { id: 't' + uid(), driverId: u.id, dep: ui.sheet.dep, dest: f.dest, stops: ROUTE(f.dest), seats: f.seats, mode: f.mode, meet: f.meet, memo: (ui.form.pmemo || '').trim(), status: 'open', reached: [], at: Date.now() };
+  db.trips.push(t); ui.post = null; ui.form.pmemo = ''; ui.form.ptime = ''; ui.sheet = null;
+  nav = [{ v: 'dhome', p: {} }, { v: 'posted', p: { id: t.id } }]; render(true);
+};
+A.accept = (d) => {
+  const b = B(d.id); const t = T(b.tripId);
+  if (left(t) <= 0) { toast('잔여 좌석이 없어요'); return; }
+  b.status = 'confirmed'; b.code = code4(); note(b.riderId, `${when(t.dep)} ${t.dest}행 예약이 확정됐어요. 탑승 코드를 확인하세요`, { v: 'booking', p: { id: b.id } });
+  render(); toast(`${U(b.riderId).name}님 신청을 수락했어요`);
+};
+A.reject = (d) => { const b = B(d.id); b.status = 'rejected'; note(b.riderId, '아쉽게도 신청이 거절됐어요. 다른 카풀을 찾아보세요', { v: 'booking', p: { id: b.id } }); render(); toast('신청을 거절했어요'); };
+A.cancelTrip = (d) => { ui.sheet = { type: 'confirm', title: '운행을 취소할까요?', msg: '신청자와 확정된 탑승자에게 취소를 알려요.', a: 'cancelTripDo', id: d.id, ok: '운행 취소', danger: true }; render(); };
+A.cancelTripDo = (d) => {
+  const t = T(d.id); let n = 0;
+  tb(t.id, LIVE).forEach((b) => { if (!FREE && b.status === 'confirmed' && b.fare) { addL(b.riderId, b.fare, '운행 취소 환불', 'refund'); b.refunded = b.fare; backCash(b); n++; } else if (b.status === 'confirmed') n++; b.status = 'canceled'; note(b.riderId, `${when(t.dep)} ${t.dest}행 운행이 취소됐어요${b.refunded ? ` · ${pts(b.refunded)} 환불` : ''}`, { v: 'booking', p: { id: b.id } }); });
+  t.status = 'canceled'; ui.sheet = null; nav = [{ v: 'dhome', p: {} }, { v: 'result', p: { k: 'tripCanceled', n } }]; render(true);
+};
+A.checkCode = (d) => {
+  const b = B(d.id); const v = (ui.form['code_' + b.id] || '').trim();
+  if (v !== b.code) { toast('코드가 맞지 않아요. 다시 확인해 주세요'); return; }
+  b.status = 'boarded'; b.boardedAt = Date.now(); render(); toast(`${U(b.riderId).name}님 탑승 확인!`);
+};
+A.noshow = (d) => { ui.sheet = { type: 'confirm', title: `${U(B(d.id).riderId).name}님을 노쇼로 처리할까요?`, msg: '탑승자에게 노쇼 기록이 남아요. 약속 장소에서 충분히 기다렸는지 확인해 주세요.', a: 'noshowDo', id: d.id, ok: '노쇼 처리', danger: true }; render(); };
+function markNoshow(b) {
+  const t = T(b.tripId);
+  if (!FREE && b.fare && b.status === 'confirmed') { addL(b.riderId, b.fare, '노쇼 처리 환불', 'refund'); b.refunded = b.fare; backCash(b); }
+  b.status = 'noshow'; U(b.riderId).noshow += 1;
+  note(b.riderId, `${when(t.dep)} ${t.dest}행 카풀에서 노쇼로 처리됐어요${b.refunded ? ` · ${pts(b.refunded)} 환불` : ''}`, { v: 'booking', p: { id: b.id } });
+}
+A.noshowDo = (d) => { markNoshow(B(d.id)); ui.sheet = null; render(); toast('노쇼로 처리했어요'); };
+A.startTrip = (d) => {
+  const t = T(d.id); const waiting = tb(t.id, ['confirmed']);
+  if (waiting.length && !d.force) { ui.sheet = { type: 'confirm', title: '아직 탑승 확인이 안 된 사람이 있어요', msg: `${waiting.map((b) => esc(U(b.riderId).name)).join(', ')}님은 노쇼로 처리돼요. 출발할까요?`, a: 'startTripForce', id: t.id, ok: '출발하기' }; render(); return; }
+  waiting.forEach(markNoshow);
+  tb(t.id, ['accepted', 'requested']).forEach((b) => { b.status = 'expired'; note(b.riderId, `${when(t.dep)} ${t.dest}행 카풀이 출발해 신청이 만료됐어요`); });
+  t.status = 'driving'; t.reached = []; t.startedAt = Date.now();
+  tb(t.id, ['boarded']).forEach((b) => note(b.riderId, `${U(t.driverId).name}님 차가 출발했어요 · ${b.drop}에서 내려요`, { v: 'booking', p: { id: b.id } }));
+  ui.sheet = null; swap('drive', { id: t.id }); toast('운행을 시작했어요. 안전 운전하세요!');
+};
+A.startTripForce = (d) => A.startTrip({ id: d.id, force: true });
+function finishTrip(t) {
+  const done = tb(t.id, ['completed']);
+  t.status = 'done'; U(t.driverId).trips += 1;
+  const earned = done.reduce((s, b) => s + b.fare, 0);
+  nav = [{ v: 'dhome', p: {} }, { v: 'result', p: { k: 'tripDone', mode: t.mode, n: done.length, earned } }]; render(true);
+}
+A.arrive = (d) => {
+  const t = T(d.id); const riders = tb(t.id, ['boarded', 'completed']);
+  const next = t.stops.filter((s) => riders.some((b) => b.drop === s)).find((s) => !t.reached.includes(s));
+  if (!next) { finishTrip(t); return; }
+  t.reached.push(next);
+  const off = tb(t.id, ['boarded']).filter((b) => b.drop === next);
+  off.forEach((b) => {
+    b.status = 'completed'; b.doneAt = Date.now();
+    settle(t, b);
+    note(b.riderId, `${next}에 도착해 운행이 완료됐어요. 카풀은 어땠나요?`, { v: 'booking', p: { id: b.id } });
+  });
+  const remain = t.stops.filter((s) => riders.some((b) => b.drop === s)).find((s) => !t.reached.includes(s));
+  if (!remain) { finishTrip(t); return; }
+  render(); toast(`${next} 도착 · ${off.length}명 운행 완료`);
+};
+A.finish = (d) => finishTrip(T(d.id));
+A.rideNow = () => { db.session.mode = 'rider'; ui.search = { day: 'all', dest: '', mode: 'all' }; root('search'); toast('탑승자 모드로 바꿨어요'); };
+A.wtab = (d) => { ui.wtab = d.k; render(); };
+// 포인트 충전 (시연 결제)
+A.toCharge = (d) => { ui.charge = null; go('charge', { need: +(d && d.need) || 0 }); };
+A.camt = (d) => { ui.charge.amt = +d.k; render(); };
+A.cmethod = (d) => { ui.charge.method = d.k; render(); };
+A.cagree = () => { ui.charge.agree = !ui.charge.agree; render(); };
+function doCharge(c) {
+  const u = me(); c.at = Date.now(); c.appr = String(10000000 + Math.floor(Math.random() * 90000000));
+  addL(u.id, c.amt, `포인트 충전 · ${c.method === 'card' ? '카드' : '계좌이체'}`, 'charge'); u.cash = (u.cash || 0) + c.amt;
+  (db.charges = db.charges || []).unshift({ id: 'c' + uid(), userId: u.id, amt: c.amt, method: c.method, at: c.at });
+  note(u.id, `${pts(c.amt)}를 충전했어요 (${c.method === 'card' ? '카드' : '계좌이체'} · 시연)`, { v: 'wallet' });
+  c.stage = 'done'; save(); toast(`${pts(c.amt)} 충전 완료`);
+}
+A.cpay = () => {
+  const c = ui.charge; if (!c || !c.agree) return;
+  if (c.method === 'card') { c.stage = 'paying'; render(); setTimeout(() => { if (ui.charge === c && c.stage === 'paying') { doCharge(c); if (cur().v === 'charge') render(); } }, 1300); return; }
+  const n = (k) => String(Math.floor(Math.random() * 10 ** k)).padStart(k, '0');
+  c.stage = 'vbank'; c.acct = `${100 + Math.floor(Math.random() * 900)}-${n(6)}-${n(2)}-${n(3)}`; c.due = Date.now() + 30 * 60e3; render();
+};
+A.cdeposit = () => { const c = ui.charge; if (!c || c.stage !== 'vbank') return; doCharge(c); render(); };
+A.ccancel = () => { const c = ui.charge; c.stage = 'form'; c.method = 'card'; render(); };
+A.cdone = () => { ui.charge = null; back(); };
+// 봉사시간 교환: 5,000P → 1시간 신청, 포인트는 학교발전기금으로 (학생처 반려 시 환불)
+A.volEx = () => {
+  const u = me(); if (volAvail(u) < VOL_RATE) { toast(`봉사시간 1시간에는 봉사 점수 ${pts(VOL_RATE)}가 필요해요`); return; }
+  ui.sheet = { type: 'confirm', title: '봉사시간 1시간을 신청할까요?', msg: `봉사 점수 ${pts(VOL_RATE)}를 써서 봉사시간 1시간을 신청해요. 학생처가 운행 기록을 확인해 승인하면 인정되고, 반려되면 점수를 돌려드려요.`, a: 'volExDo', ok: '신청하기' }; render();
+};
+A.volExDo = () => {
+  const u = me(); ui.sheet = null; if (volAvail(u) < VOL_RATE) { render(); return; }
+  addL(u.id, -VOL_RATE, '봉사시간 1시간 신청', 'exchange');
+  db.vols.unshift({ id: 'v' + uid(), userId: u.id, min: 60, pts: VOL_RATE, status: 'pending', at: Date.now() });
+  note('admin', `봉사시간 신청 · ${u.name} (1시간)`);
+  ui.wtab = 'vol'; render(); toast('신청했어요 · 학생처 승인 후 봉사시간이 인정돼요');
+};
+A.exchange = (d) => {
+  const x = EXCHANGE.find((e) => e.id === d.k); const u = me();
+  if (u.points < x.cost) { toast('포인트가 부족해요'); return; }
+  addL(u.id, -x.cost, `교환 · ${x.name}`, 'exchange'); u.cash = Math.max(0, (u.cash || 0) - x.cost);
+  const c = { name: x.name, code: `${x.id.slice(0, 2).toUpperCase()}-${code4()}`, at: Date.now() }; u.coupons.unshift(c);
+  render(); toast(`${x.name} 교환권이 나왔어요`);
+};
+// 관리자
+A.atab = (d) => { ui.atab = d.k; render(); };
+A.volOk = (d) => { const v = db.vols.find((x) => x.id === d.id); v.status = 'approved'; note(v.userId, `봉사시간 ${mins(v.min)}이 승인됐어요. 확인서에 반영됐어요`, { v: 'cert' }); render(); toast('승인했어요'); };
+A.volNo = (d) => { const v = db.vols.find((x) => x.id === d.id); v.status = 'rejected'; const back = v.pts || VOL_RATE; addL(v.userId, back, '봉사시간 신청 반려 · 점수 돌려받음', 'refund'); note(v.userId, `봉사시간 신청이 반려돼 ${pts(back)}를 돌려드렸어요. 고객센터로 문의해 주세요`, { v: 'wallet' }); render(); toast('반려하고 점수를 돌려줬어요'); };
+A.dispRefund = (d) => {
+  const b = B(d.id); const t = T(b.tripId);
+  b.dispute.status = 'refunded';
+  addL(t.driverId, -b.fare, `이의 제기 점수 회수 · ${U(b.riderId).name}`, 'adjust'); note(t.driverId, `${ymd(t.dep)} 운행 이의 제기로 ${pts(b.fare)}가 회수됐어요`);
+  note(b.riderId, '이의 제기가 받아들여졌어요. 운전자의 봉사 점수가 조정돼요', { v: 'booking', p: { id: b.id } });
+  render(); toast('인정 처리했어요');
+};
+A.dispKeep = (d) => { const b = B(d.id); b.dispute.status = 'kept'; note(b.riderId, '이의 제기를 검토한 결과 그대로 유지하기로 했어요', { v: 'booking', p: { id: b.id } }); render(); toast('유지로 결정했어요'); };
+A.guide = (d) => GUIDE[+d.k].run();
+
+// ================================================================ demo panel
+const GUIDE = [
+  { t: '탑승자로 카풀 신청', d: '새내기 · 석계행 카풀에 신청', run: () => { login('u1', 'rider'); ui.search = { day: 'all', dest: '석계', mode: 'all' }; root('search'); } },
+  { t: '운전자로 바꿔 수락', d: '달빛 · 수락하면 바로 예약 확정', run: () => { login('u2', 'driver'); root('requests'); } },
+  { t: '탑승 코드 확인', d: '새내기 · 내 예약에서 탑승 코드 보기', run: () => { login('u1', 'rider'); root('myres'); } },
+  { t: '탑승 코드 확인 후 출발', d: '달빛 · 코드 입력 → 운행 → 도착', run: () => { login('u2', 'driver'); const t = db.trips.find((x) => x.driverId === 'u2' && ['open', 'driving'].includes(x.status) && tb(x.id, ['confirmed', 'boarded']).length); if (t) { root('dhome'); go('board', { id: t.id }); } else root('requests'); } },
+  { t: '운전자 평가', d: '새내기 · 이용 내역에서 평가', run: () => { login('u1', 'rider'); root('history'); } },
+  { t: '학생처 운행 현황', d: '관리자 화면에서 운행·회원 보기', run: () => { login('admin'); ui.atab = 'trips'; render(true); } },
+];
+function renderPanel() {
+  const u = me(); const wide = matchMedia('(min-width:1101px)').matches;
+  const p = $('#panel'); const wasOpen = p.querySelector('details')?.open;
+  p.innerHTML = `<div class="p-head"><span class="kick">SYUBER DEMO · 무료 버전</span><h1 class="logo">삼육대 카풀</h1><p>요금도 보상도 없이, 같은 학교 구성원끼리 서로 태워 주는 캠퍼스 카풀 시연이에요.</p></div>
+    <div class="p-sec"><h2>계정 바꾸기</h2><div class="accts">${demoAccounts().map((x) => `<button class="acct${u && u.id === x.id ? ' on' : ''}" data-a="login" data-id="${x.id}">${avatar(x, 'sm')}<span><b>${esc(x.name)}</b><small>${roleLbl(x)}</small></span></button>`).join('')}</div><button class="p-link" data-a="logout">로그아웃하고 첫 화면 보기</button></div>
+    <details class="p-more" ${wasOpen ?? wide ? 'open' : ''}><summary>시연 순서 · 규칙</summary>
+      <div class="p-sec"><h2>추천 시연 순서</h2><ol class="guide">${GUIDE.map((g, i) => `<li><button data-a="guide" data-k="${i}"><span><b>${g.t}</b><small>${g.d}</small></span></button></li>`).join('')}</ol></div>
+      <div class="p-sec"><h2>이용 방법</h2>
+        <ul class="p-rules"><li>탑승 무료 · 요금·포인트·보상 없음</li><li>신청 → 운전자 수락 → 예약 확정 → 탑승 코드 → 도착</li><li>노쇼 ${NOSHOW_LIMIT}회면 2주 동안 신청 제한</li><li>운전자는 차량등록증·면허증·보험을 사진으로 인증</li></ul></div>
+      <button class="p-reset" data-a="reset">${ic('RotateCcw', 16)}시연 데이터 초기화</button>
+      <p class="p-note">시연 데이터는 이 브라우저에만 저장되고, 6시간이 지나면 새로 만들어져요.</p></details>`;
+}
+// ================================================================ events & start
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-a]');
+  if (!el || el.disabled) return;
+  const fn = A[el.dataset.a]; if (!fn) return;
+  e.preventDefault(); fn(el.dataset, el);
+});
+document.addEventListener('input', (e) => { const t = e.target; if (t.name) ui.form[t.name] = t.value; });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.matches('.codein')) { e.target.nextElementSibling?.click(); return; }
+  if (e.key === 'Enter' && e.target.matches('input.inp')) { const btn = $('#app .foot .btn.pri:not(:disabled)'); if (btn) btn.click(); }
+  if (e.key === 'Escape' && ui.sheet) { ui.sheet = null; render(); }
+});
+matchMedia('(min-width:1101px)').addEventListener('change', () => renderPanel());
+setInterval(() => { const s = $('#app .status span'); if (s) s.textContent = hm(Date.now()); }, 30000);
+load();
+nav = [{ v: homeV(), p: {} }];
+render(true);
+}
+</script>
+</body>
+</html>

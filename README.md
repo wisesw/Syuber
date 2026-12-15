@@ -2,6 +2,16 @@
 
 `index.html` 한 파일로 돌아가는 웹앱입니다. 빌드 과정이 없어서 그대로 올리면 바로 실행돼요.
 
+## 두 가지 버전
+| 버전 | 주소 | 파일 | 내용 |
+|---|---|---|---|
+| 포인트 버전 | `/` | `index.html`, `og.png` | 탑승자가 포인트로 결제, 운전자 적립, 충전, 봉사시간 교환 |
+| 무료 버전 | `/free` | `free/index.html`, `free/og.png` | 요금·포인트·봉사시간·보상 없음. 신청하고 타는 기능만 |
+
+- 두 버전은 데이터를 따로 저장해서 서로 섞이지 않아요 (`syuber-demo-v4` / `syuber-free-v1`).
+- 무료 버전은 신청 → 운전자 수락(바로 예약 확정) → 탑승 코드 확인 → 도착 → 평가 순서로 써요. 시연 순서는 6단계예요.
+- 아래 설명은 포인트 버전 기준이에요.
+
 ## Vercel에 올리기
 1. 이 폴더(`index.html`, `README.md`)를 GitHub 저장소에 올립니다. 기존 syuber 저장소를 쓴다면 기존 파일 대신 이 `index.html`을 넣으면 돼요.
 2. Vercel → Add New → Project → 저장소 Import → Framework Preset은 **Other**, Build Command는 비워 두고 Deploy를 누릅니다.
